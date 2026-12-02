@@ -92,8 +92,8 @@ p { margin: 0; }
 .btn-principal { background: var(--tinta); color: var(--papel); box-shadow: var(--sombra); }
 .btn-principal:hover { background: var(--verde); box-shadow: 0 14px 30px -14px rgba(11, 15, 13, .32); }
 
-.btn-lima { background: var(--lima); color: var(--tinta); box-shadow: 0 10px 30px -14px rgba(236, 233, 225, .45); }
-.btn-lima:hover { background: #f6f4ee; }
+.btn-lima { background: var(--tinta); color: var(--papel); border: 1px solid rgba(248, 247, 242, .3); box-shadow: 0 14px 34px -18px rgba(0, 0, 0, .9); }
+.btn-lima:hover { background: var(--papel); color: var(--tinta); border-color: var(--papel); }
 
 .btn-fantasma { background: transparent; color: var(--tinta); border-color: rgba(8, 20, 15, .18); }
 .btn-fantasma:hover { border-color: var(--tinta); background: rgba(8, 20, 15, .04); }
