@@ -1,7 +1,7 @@
 /* PediPOS service worker: red primero para tener siempre la ultima version, cache como respaldo sin internet. */
-const V = "pedipos-v133";
+const V = "pedipos-v135";
 const ASSETS = ["./", "index.html", "manifest.json", "img/logo-96.png", "img/logo-192.png", "img/logo-512.png", "img/logo-maskable-512.png",
-  "css/app.css?v=133", "js/store.js?v=133", "js/catalogo-dr.js?v=133", "js/sync.js?v=133", "js/voice.js?v=133", "js/extra.js?v=133", "js/ticket.js?v=133", "js/sound.js?v=133", "js/onboarding.js?v=133", "js/nube.js?v=133", "js/nubeperfil.js?v=133", "js/nubecert.js?v=133", "js/nubecert-ui.js?v=133", "js/app.js?v=133"];
+  "css/app.css?v=135", "js/vista.js?v=135", "js/ruta.js?v=135", "js/store.js?v=135", "js/catalogo-dr.js?v=135", "js/sync.js?v=135", "js/voice.js?v=135", "js/extra.js?v=135", "js/ticket.js?v=135", "js/sound.js?v=135", "js/onboarding.js?v=135", "js/nube.js?v=135", "js/nubeperfil.js?v=135", "js/nubecert.js?v=135", "js/nubecert-ui.js?v=135", "js/app.js?v=135"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(V).then((c) => c.addAll(ASSETS).catch(() => {})).then(() => self.skipWaiting()));

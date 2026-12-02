@@ -175,7 +175,7 @@
   }
 
   /* ---------- Pantalla grande (PC horizontal) ---------- */
-  const esPC = () => window.matchMedia("(min-width:1024px)").matches;
+  const esPC = () => (window.PPVista ? window.PPVista.panorama() : window.matchMedia("(min-width:1024px)").matches);
   let panelQ = "";
   let panelCat = "";
 
@@ -328,6 +328,7 @@
   function go(t) {
     const cambio = t !== tab;
     tab = t;
+    if (cambio && window.PPRuta) window.PPRuta.alIr(t);
     $("#title").textContent = "PediPOS";   /* el encabezado ya no cambia con la pantalla */
     drawDock(); render(); $("#view").scrollTop = 0;
     if (cambio) {
@@ -1221,6 +1222,12 @@
     const t0 = Date.now();
     /* el mismo toque que abre la hoja no debe cerrarla */
     m.onclick = () => { if (Date.now() - t0 < 320) return; closeSheet(); onClose && onClose(); };
+    /* boton atras de Android: primero cierra esta hoja, luego vuelve a la pantalla anterior */
+    if (window.PPRuta) {
+      s._capa = true;
+      /* el atras ya saco la capa del historial: se marca antes de cerrar para no pedir otro atras */
+      window.PPRuta.abrirCapa(() => { s._capa = false; closeSheet(); onClose && onClose(); }, "sheet");
+    }
     return s;
   }
   /* La barra lateral se oculta deslizandola hacia la derecha. */
@@ -1407,6 +1414,12 @@
   /* Cierre con desvanecimiento. closeSheet(true) cierra de golpe (cuando se reemplaza por otra hoja). */
   function closeSheet(ya) {
     const layer = $("#layer");
+    { const sh0 = $("#sheet");
+      if (sh0 && sh0._capa && window.PPRuta) {
+        sh0._capa = false;
+        /* limpieza interna (ya === true, al abrir otra hoja encima): la capa se retira sin pedir atras */
+        if (ya === true) window.PPRuta.retirar(); else window.PPRuta.cerroSola();
+      } }
     if (ya === true || !layer.firstChild) { layer.innerHTML = ""; return; }
     const sh = $("#sheet"), mk = $("#mask");
     if (!sh || sh.classList.contains("out")) return;
@@ -3529,6 +3542,8 @@
       try { if (window.PPSound && window.PPSound.tock) window.PPSound.tock(); } catch (_) {}
     }, true);
   })();
+  /* rutas y boton atras: se activan cuando PPUI ya existe */
+  if (window.PPRuta) window.PPRuta.arrancar();
   $("#btnMenu").onclick = openMenu;
   $("#btnBell").onclick = () => { marcarLeidos(); go("avisos"); };
   /* respaldo del boton imprimir: funciona aunque el modal se haya vuelto a dibujar */

@@ -95,6 +95,17 @@
 
 Todas las versiones notables de este proyecto. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el versionado es [SemVer](https://semver.org/lang/es/).
 
+## [3.0.0] - 2026-12-02
+
+### Anadido · Vista inteligente multi pantalla (Skill Maestra v2.0)
+- **Motor de modos** (`js/vista.js`): una sola app, tres experiencias segun el espacio real (no el user-agent): **A** panoramico (PC y tablet horizontal), **B** dos areas (tablet vertical) y **C** una columna (movil). Mide el viewport visual en px CSS, orientacion y zoom; se reevalua al rotar, redimensionar, cambiar zoom o entrar en pantalla dividida, con un solo recalculo por cuadro. Cambiar de modo solo cambia un atributo en `<html>`: no se pierde la venta, el buscador ni los filtros.
+- **Modo B funcional:** en tablet vertical el panel de venta muestra catalogo y talonario a la vez (antes la rejilla de items medida 0 px y quedaba un hueco). Catalogo con scroll propio y columnas segun su ancho real; talonario con ancho minimo de 300 px y scroll independiente.
+- **Rutas y enlaces profundos** (`js/ruta.js`): cada pantalla tiene su ruta (`#/inventario`, `#/pedidos`, `#/ajustes`...) y se puede abrir directo.
+- **Boton atras de Android:** cierra primero lo temporal (hoja, modal) y solo despues vuelve a la pantalla anterior. Antes sacaba al usuario de la app en plena venta. Una hoja que reemplaza a otra reutiliza la misma entrada de historial.
+
+### Cambiado
+- `esPC()` ahora lee el modo A. PC y movil no cambian de comportamiento.
+
 ## [2.17.0] - 2026-11-24
 
 ### Anadido

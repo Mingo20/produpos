@@ -2873,3 +2873,29 @@ main#view.vin{animation-duration:.3s}
 .cat-foto .cf-tx{min-width:0}
 .cat-foto .cf-tx b{display:block;font-size:13px;color:var(--ink)}
 .cat-foto .cf-tx small{display:block;font-size:11.5px;color:var(--mut);line-height:1.35}
+
+/* =====================================================================
+   MODO B · tablet vertical · dos areas (catalogo + talonario)
+   Se activa por el modo que calcula vista.js (espacio real), no por un
+   ancho fijo. La segunda area aporta contexto: el talonario junto a los
+   items para vender sin cambiar de pantalla.
+   ===================================================================== */
+html[data-modo="B"] body.panel-view .panel-work{display:block;background:#fff;padding:14px 0 0}
+html[data-modo="B"] body.panel-view .pw-bar{display:flex;gap:10px;align-items:center;padding:0 0 12px;position:sticky;top:0;z-index:6;background:#fff}
+html[data-modo="B"] body.panel-view .pw-search{width:100%;max-width:none;margin:0;flex:1}
+/* rejilla: tarjetas legibles y tactiles, el numero de columnas lo decide el ancho real del panel */
+html[data-modo="B"] body.panel-view .pw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px;padding:2px 0 24px}
+html[data-modo="B"] body.panel-view .pw-grid .pcard .ph{height:92px}
+/* el talonario es el area secundaria: ancho funcional minimo y scroll propio */
+html[data-modo="B"] body.panel-view .tick{width:clamp(300px,42vw,360px);padding:0 14px 88px;overflow:auto;overscroll-behavior:contain}
+html[data-modo="B"] body.panel-view main#view{padding-right:calc(clamp(300px,42vw,360px) + 16px);padding-left:16px}
+/* el catalogo tiene su propio desplazamiento: no arrastra al talonario */
+html[data-modo="B"] body.panel-view .panel-work{min-height:0}
+/* controles tactiles comodos */
+html[data-modo="B"] body.panel-view .tick .act button{min-height:48px}
+html[data-modo="B"] body.panel-view .pcard{min-height:44px}
+/* menu lateral derecho del encabezado (no hay barra lateral izquierda en B) */
+html[data-modo="B"] #bSearch{display:none}
+@media (prefers-reduced-motion:reduce){
+  html[data-modo="B"] *{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
