@@ -197,6 +197,7 @@
       ? [["panel", "Panel", "ticket"], ["fiscal", "Fiscal", "shield"], ["historial", "Pedidos", "bagnav"], ["catalogo", "Inventario", "box"],
          ["analitica", "Analitica", "chart"], ["clientes", "Clientes", "group"], ["proveedores", "Proveedor", "truck2"],
          ["infraestructura", "Mi infraestructura", "bolt"],
+         ["cuenta", "Cuenta", "group"],
          ["config", "Ajustes", "gear"], ["soporte", "Soporte", "help"], ["avisos", "Avisos", "bell"]]
       : TABS;
     const marca = pc ? `<div class="dock-brand"><img src="img/logo-96.png" alt=""><b>PediPOS</b></div>` : "";
@@ -220,7 +221,7 @@
       go(b.dataset.t);
     }));
   }
-  const TITULOS = { fiscal: "FACTURACION", rechazos: "RECHAZOS", certificacion: "CERTIFICACION DGII", panel: "PANEL", catalogo: "INVENTARIO", avisos: "NOTIFICACIONES", soporte: "SOPORTE", analitica: "ANALITICA", historial: "PEDIDOS", config: "CONFIGURACION", clientes: "CLIENTES", proveedores: "SUPLIDORES", infraestructura: "MI INFRAESTRUCTURA" };
+  const TITULOS = { fiscal: "FACTURACION", rechazos: "RECHAZOS", certificacion: "CERTIFICACION DGII", cuenta: "CUENTA", panel: "PANEL", catalogo: "INVENTARIO", avisos: "NOTIFICACIONES", soporte: "SOPORTE", analitica: "ANALITICA", historial: "PEDIDOS", config: "CONFIGURACION", clientes: "CLIENTES", proveedores: "SUPLIDORES", infraestructura: "MI INFRAESTRUCTURA" };
   /* ----- Avisos de pagos a credito ----- */
   const DIAS = 86400000;
   function avisosPago() {
@@ -2459,6 +2460,7 @@
       db().sales.push(sale);
       for (const l of lineasDe(sale)) { const p = db().products.find((x) => x.pid === l.pid); if (p && typeof p.stock === "number") { p.stock = S.round2(p.stock - l.cant); window.PPSync.saveProduct(p); } }
       cart().lines = []; S.save(); window.PPSync.saveSale(sale);
+      if (window.PPIdentidad) window.PPIdentidad.registrarVenta(sale);   /* identidad + cola idempotente */
       guardarOrderTexto("");   /* el cobro confirmado limpia la lista de pedido */
       receipt(sale);
       emitirAlCobrar(sale);    /* con el ITBIS encendido la factura sale sola */
@@ -2801,7 +2803,7 @@
   /* ---------- Menu lateral ---------- */
   function openMenu() {
     const items = [["panel", "Panel", "ticket"], ["clientes", "Clientes", "group"], ["catalogo", "Inventario", "box"], ["proveedores", "Suplidores", "truck2"],
-      ["historial", "Pedidos", "bagnav"], ["fiscal", "Fiscal", "shield"], ["analitica", "Analitica", "chart"], ["infraestructura", "Mi infraestructura", "bolt"], ["soporte", "Soporte", "help"], ["config", "Configuracion", "gear"]];
+      ["historial", "Pedidos", "bagnav"], ["fiscal", "Fiscal", "shield"], ["analitica", "Analitica", "chart"], ["infraestructura", "Mi infraestructura", "bolt"], ["cuenta", "Cuenta", "group"], ["soporte", "Soporte", "help"], ["config", "Configuracion", "gear"]];
     const s = sheet(`<div class="sh-h"><h2>Men&uacute;</h2><button class="sh-x flecha-lado" id="x" aria-label="Cerrar menu">${I.chev}</button></div>
       ${items.map(([k, t, ic]) => `<button class="mnu" data-g="${k}"><span class="mi">${I[ic]}</span><span>${t}</span>${I.chev}</button>`).join("")}`, null, { lado: true });
     $("#x", s).onclick = () => closeSheet();
@@ -3362,6 +3364,7 @@
     else if (tab === "fiscal") { if (window.PPFiscal) window.PPFiscal.render($("#view")); }
     else if (tab === "rechazos") { if (window.PPRechazos) window.PPRechazos.render($("#view")); }
     else if (tab === "certificacion") { if (window.PPCertificacion) window.PPCertificacion.render($("#view")); }
+    else if (tab === "cuenta") { if (window.PPIdentidad) window.PPIdentidad.render($("#view")); }
     if (tab !== "panel") ocultarCatalogo();
     drawDock();   /* la navegacion se rehace en cada pantalla y al cambiar de tamano */
     const h1t = document.getElementById("title");
@@ -3544,6 +3547,7 @@
   })();
   /* rutas y boton atras: se activan cuando PPUI ya existe */
   if (window.PPRuta) window.PPRuta.arrancar();
+  if (window.PPIdentidad) setTimeout(() => window.PPIdentidad.arrancar(), 1200);
   $("#btnMenu").onclick = openMenu;
   $("#btnBell").onclick = () => { marcarLeidos(); go("avisos"); };
   /* respaldo del boton imprimir: funciona aunque el modal se haya vuelto a dibujar */

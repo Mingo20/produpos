@@ -95,6 +95,23 @@
 
 Todas las versiones notables de este proyecto. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el versionado es [SemVer](https://semver.org/lang/es/).
 
+## [3.1.0] - 2026-12-02
+
+### Anadido · Identidad, propietarios y cajeros (Cloudflare)
+- Servicio `pedipos-identidad` en Cloudflare Workers + D1: registro, login,
+  recuperacion, negocios, invitaciones de un solo uso, cajeros, dispositivos,
+  permisos, autorizacion local firmada y sincronizacion idempotente.
+- Pantalla **Cuenta** en la barra lateral de PC y en el menu del telefono: alta,
+  entrada, negocio, cajeros, invitaciones, dispositivos y estado del permiso.
+- Cada venta se registra con negocio, usuario, cajero y dispositivo, y se encola
+  para sincronizar. La cola sobrevive sin conexion y descarta duplicados.
+- Permiso local con vencimiento (72 h por defecto, configurable): el cajero vende
+  aunque el propietario este desconectado.
+
+### Verificado
+- 22 pruebas contra el servicio real: dos cajeros, ventas simultaneas,
+  idempotencia, aislamiento entre negocios, revocacion y caducidad.
+
 ## [3.0.0] - 2026-12-02
 
 ### Anadido · Vista inteligente multi pantalla (Skill Maestra v2.0)
