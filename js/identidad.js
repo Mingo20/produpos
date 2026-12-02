@@ -147,6 +147,12 @@
 
   async function renovarPermiso() {
     var d = await pedir("/autorizacion");
+    /* conectado y sin autorizacion valida = revocado: se corta al instante.
+       La ventana offline solo aplica al dispositivo que NO puede consultar. */
+    if (!d.ok && (d.status === 401 || d.status === 403)) {
+      guardar(K.permiso, { firma: "", expira: 0, permisos: {} });
+      return { ok: false, revocado: true, error: d.error || "Acceso revocado" };
+    }
     if (!d.ok) return d;
     if (d.revocado) {
       guardar(K.permiso, { firma: "", expira: 0, permisos: {} });
@@ -171,6 +177,8 @@
   function puede(accion) {
     var p = permiso();
     if (!p || !vigente()) return false;
+    /* con conexion manda el servidor: si la sesion ya no vale, no se permite nada */
+    if (global.navigator && global.navigator.onLine === false) return !!(p.permisos && p.permisos[accion]);
     return !!(p.permisos && p.permisos[accion]);
   }
 

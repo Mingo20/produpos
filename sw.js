@@ -1,7 +1,7 @@
 /* PediPOS service worker: red primero para tener siempre la ultima version, cache como respaldo sin internet. */
-const V = "pedipos-v136";
+const V = "pedipos-v137";
 const ASSETS = ["./", "index.html", "manifest.json", "img/logo-96.png", "img/logo-192.png", "img/logo-512.png", "img/logo-maskable-512.png",
-  "css/app.css?v=136", "js/vista.js?v=136", "js/ruta.js?v=136", "js/store.js?v=136", "js/catalogo-dr.js?v=136", "js/sync.js?v=136", "js/voice.js?v=136", "js/extra.js?v=136", "js/ticket.js?v=136", "js/sound.js?v=136", "js/onboarding.js?v=136", "js/nube.js?v=136", "js/nubeperfil.js?v=136", "js/nubecert.js?v=136", "js/nubecert-ui.js?v=136", "js/identidad.js?v=136", "js/app.js?v=136"];
+  "css/app.css?v=137", "js/vista.js?v=137", "js/ruta.js?v=137", "js/store.js?v=137", "js/catalogo-dr.js?v=137", "js/sync.js?v=137", "js/voice.js?v=137", "js/extra.js?v=137", "js/ticket.js?v=137", "js/sound.js?v=137", "js/onboarding.js?v=137", "js/nube.js?v=137", "js/nubeperfil.js?v=137", "js/nubecert.js?v=137", "js/nubecert-ui.js?v=137", "js/identidad.js?v=137", "js/app.js?v=137"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(V).then((c) => c.addAll(ASSETS).catch(() => {})).then(() => self.skipWaiting()));
