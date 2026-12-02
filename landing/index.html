@@ -4,21 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PediPOS · Punto de venta y facturación electrónica para el comercio dominicano</title>
-<meta name="description" content="PediPOS es el punto de venta que vive en tu teléfono: vende por voz, cobra en segundos y emite comprobantes electrónicos ante la DGII, aunque se caiga el internet.">
+<meta name="description" content="PediPOS es el punto de venta que vive en tu teléfono: vende por voz, cobra en segundos y emite comprobantes electrónicos ante la DGII, incluso sin internet. Hecho en República Dominicana por Domingo.tech.">
+<meta name="theme-color" content="#08140f">
 <link rel="canonical" href="https://mingo20.github.io/pedipos/landing/">
-<meta name="theme-color" content="#0b1a14">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="es_DO">
 <meta property="og:site_name" content="PediPOS">
 <meta property="og:title" content="PediPOS · Vende, cobra y factura aunque se caiga el internet">
-<meta property="og:description" content="Punto de venta para el comercio dominicano: talonario por voz, catálogo con fotos, clientes a crédito y comprobantes electrónicos con la DGII.">
+<meta property="og:description" content="Punto de venta para colmados, minimarkets y almacenes. Venta por voz, catálogo con fotos, cuentas de clientes y comprobantes electrónicos con la DGII.">
 <meta property="og:url" content="https://mingo20.github.io/pedipos/landing/">
-<meta property="og:image" content="https://mingo20.github.io/pedipos/landing/img/catalogo-pc.webp">
-<meta property="og:image:alt" content="Catálogo de productos de PediPOS en una computadora">
+<meta property="og:image" content="https://mingo20.github.io/pedipos/img/logo-512.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/logo-192.png">
 <link rel="apple-touch-icon" href="../img/logo-192.png">
-<link rel="preload" href="fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className+=" js";</script>
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
 {
@@ -28,28 +27,49 @@
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Web, Android, iOS",
   "inLanguage": "es-DO",
-  "description": "Punto de venta para el comercio dominicano con talonario por voz, catálogo de productos, cuentas de clientes y suplidores, y emisión de comprobantes electrónicos ante la DGII.",
-  "url": "https://mingo20.github.io/pedipos/",
-  "publisher": { "@type": "Organization", "name": "DGTech", "address": { "@type": "PostalAddress", "addressCountry": "DO" } }
+  "description": "Punto de venta para el comercio dominicano con venta por voz, funcionamiento sin internet y comprobantes electrónicos ante la DGII.",
+  "url": "https://mingo20.github.io/pedipos/landing/",
+  "publisher": { "@type": "Organization", "name": "Domingo.tech" }
 }
 </script>
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-wifi-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.7M2 8.8a15 15 0 0 1 4.4-2.5M22 8.8a15 15 0 0 0-6.6-3.2M12 20h.01"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 1.9 3 4.7 4.1 2.3.9 2.8.8 3.3.7.5 0 1.6-.6 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.2-.2-.4-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 5.2a3.2 3.2 0 0 1 0 5.6M18 14.4a6.5 6.5 0 0 1 3.5 5.6"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V6h11v10"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9z"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1 0-8 5.5 5.5 0 0 1 10.6-1.3A3.5 3.5 0 0 1 17.5 18z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></symbol>
+</svg>
+
+<div class="progreso" id="progreso" aria-hidden="true"></div>
+
 <header class="cabecera" id="cabecera">
   <div class="envoltura">
     <a class="marca" href="#inicio" aria-label="PediPOS, inicio">
-      <img src="../img/logo-192.png" alt="Logo de PediPOS" width="32" height="32">
-      <span><b>Pedi</b><i>POS</i></span>
+      <span class="marca-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#08140f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-5 3.5 3.5L20 8"/><path d="M4 20h16"/></svg></span>
+      PediPOS
     </a>
-    <nav class="nav-pc" aria-label="Secciones">
+    <nav class="nav" aria-label="Secciones">
       <a href="#como">Cómo funciona</a>
+      <a href="#pantallas">Pantallas</a>
       <a href="#funciones">Funciones</a>
       <a href="#fiscar">FISCAR</a>
       <a href="#preguntas">Preguntas</a>
-      <a href="#contacto">Contacto</a>
     </nav>
-    <a class="btn btn-principal" href="https://mingo20.github.io/pedipos/">Abrir app</a>
+    <a class="btn btn-lima" href="https://mingo20.github.io/pedipos/">Abrir PediPOS</a>
   </div>
 </header>
 
@@ -58,92 +78,121 @@
   <section class="hero">
     <div class="envoltura">
       <div class="hero-copia">
-        <span class="etiqueta">Punto de venta · República Dominicana</span>
-        <h1>Vende, cobra y factura <em>aunque se caiga el internet</em></h1>
-        <p class="hero-lead">PediPOS vive en tu teléfono. Arma la venta dictándola o tocando el catálogo, cobra en segundos y emite comprobantes electrónicos ante la DGII, sin depender de la señal.</p>
-        <div class="acciones">
-          <a class="btn btn-principal" href="https://mingo20.github.io/pedipos/">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>
-            Abrir PediPOS
-          </a>
-          <a class="btn btn-secundario" href="https://wa.me/18296469885" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-1.9-1.2 7.2 7.2 0 0 1-1.3-1.7c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5v-.5l-.8-1.8c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.8 2.2.8 2.6.7 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3Z"/></svg>
-            Escribir por WhatsApp
-          </a>
+        <span class="etiqueta" data-rev>Punto de venta · República Dominicana</span>
+        <h1 data-rev data-retraso="1">Vende, cobra y factura <em>aunque se caiga el internet</em></h1>
+        <p class="hero-lead" data-rev data-retraso="2">PediPOS vive en tu teléfono. Dicta la venta, cobra en segundos y emite comprobantes electrónicos ante la DGII, sin depender de la señal.</p>
+        <div class="acciones" data-rev data-retraso="3">
+          <a class="btn btn-lima" href="https://mingo20.github.io/pedipos/">Abrir PediPOS <svg width="17" height="17"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-fantasma" href="https://wa.me/18296469885">Hablar por WhatsApp</a>
         </div>
-        <div class="micro">
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sin instalaciones</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Funciona sin conexión</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Hecho en RD</span>
+        <div class="micro" data-rev data-retraso="4">
+          <span><svg><use href="#i-check"/></svg> Sin instalaciones</span>
+          <span><svg><use href="#i-check"/></svg> Funciona sin conexión</span>
+          <span><svg><use href="#i-check"/></svg> Hecho en RD</span>
         </div>
       </div>
-      <div class="hero-visual">
-        <div class="telefono">
-          <img src="img/panel-movil.webp" width="900" height="1620" alt="Talonario de PediPOS con cuatro productos y el total de la venta" fetchpriority="high">
+
+      <div class="escena" data-rev data-retraso="2">
+        <div class="telefono" role="img" aria-label="Pantalla del talonario de PediPOS con una venta en curso">
+          <div class="telefono-pantalla">
+            <div class="ui">
+              <div class="ui-top"><b>PediPOS</b><span>Colmado La Esquina</span></div>
+              <div class="ui-tick">
+                <div class="ui-tick-h"><span>Producto</span><span>Cant.</span><span>Precio</span><span>Total</span></div>
+                <div class="ui-fila"><div><b>Arroz Campo</b><small>libra</small></div><span>2</span><span>45</span><b>90</b></div>
+                <div class="ui-fila"><div><b>Habichuelas Rojas</b><small>libra</small></div><span>1</span><span>60</span><b>60</b></div>
+                <div class="ui-fila"><div><b>Leche Evaporada</b><small>unidad</small></div><span>3</span><span>75</span><b>225</b></div>
+                <div class="ui-fila"><div><b>Huevos</b><small>unidad</small></div><span>6</span><span>8</span><b>48</b></div>
+                <div class="ui-tick-f">
+                  <div class="ui-linea"><span>ITBIS<i class="ui-chip">FISCAR</i></span><b>RD$69.20</b></div>
+                  <div class="ui-linea"><span>Subtotal</span><b>RD$384.45</b></div>
+                  <div class="ui-total"><span>Total</span><b>RD$453.65</b></div>
+                </div>
+              </div>
+              <div class="ui-barra">
+                <button class="nueva" type="button">NUEVA</button>
+                <button class="cobrar" type="button">COBRAR</button>
+                <button class="mic" type="button" aria-label="Dictar venta"><svg><use href="#i-mic"/></svg></button>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="insignia">
-          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 20 0"/><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><path d="M12 20h.01"/></svg></i>
-          <div>Funciona sin señal<small>La venta se guarda y sube sola después</small></div>
-        </div>
+        <span class="insignia-flotante"><i></i> Venta guardada sin señal</span>
       </div>
     </div>
   </section>
 
-  <section class="confianza" aria-label="Lo que ya resuelve PediPOS">
+  <div class="cinta" aria-hidden="true">
+    <div class="cinta-fila">
+      <div class="cinta-item"><img src="img/prod-arroz.webp" alt="" width="34" height="34"><span>Arroz Campo <b>RD$45</b></span></div>
+      <div class="cinta-item"><img src="img/prod-habichuelas.webp" alt="" width="34" height="34"><span>Habichuelas <b>RD$60</b></span></div>
+      <div class="cinta-item"><img src="img/prod-leche.webp" alt="" width="34" height="34"><span>Leche <b>RD$75</b></span></div>
+      <div class="cinta-item"><img src="img/prod-huevos.webp" alt="" width="34" height="34"><span>Huevos <b>RD$8</b></span></div>
+      <div class="cinta-item"><img src="img/prod-aceite.webp" alt="" width="34" height="34"><span>Aceite <b>RD$180</b></span></div>
+      <div class="cinta-item"><img src="img/prod-azucar.webp" alt="" width="34" height="34"><span>Azúcar <b>RD$40</b></span></div>
+      <div class="cinta-item"><img src="img/prod-arroz.webp" alt="" width="34" height="34"><span>Arroz Campo <b>RD$45</b></span></div>
+      <div class="cinta-item"><img src="img/prod-habichuelas.webp" alt="" width="34" height="34"><span>Habichuelas <b>RD$60</b></span></div>
+      <div class="cinta-item"><img src="img/prod-leche.webp" alt="" width="34" height="34"><span>Leche <b>RD$75</b></span></div>
+      <div class="cinta-item"><img src="img/prod-huevos.webp" alt="" width="34" height="34"><span>Huevos <b>RD$8</b></span></div>
+      <div class="cinta-item"><img src="img/prod-aceite.webp" alt="" width="34" height="34"><span>Aceite <b>RD$180</b></span></div>
+      <div class="cinta-item"><img src="img/prod-azucar.webp" alt="" width="34" height="34"><span>Azúcar <b>RD$40</b></span></div>
+    </div>
+  </div>
+
+  <section class="confianza" aria-label="Lo que ya funciona">
     <div class="envoltura">
       <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 20 0"/><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><path d="M12 20h.01"/></svg>Vende con el modo avión activado</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Comprobantes e-CF ante la DGII</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3"/><path d="M3 12h18"/></svg>107 productos dominicanos de arranque</li>
-        <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>Soporte directo por WhatsApp</li>
+        <li data-rev><svg><use href="#i-wifi-off"/></svg> Vende con el modo avión activado</li>
+        <li data-rev data-retraso="1"><svg><use href="#i-shield"/></svg> Comprobantes e-CF con la DGII</li>
+        <li data-rev data-retraso="2"><svg><use href="#i-box"/></svg> 107 productos dominicanos de arranque</li>
+        <li data-rev data-retraso="3"><svg><use href="#i-wa"/></svg> Soporte directo por WhatsApp</li>
       </ul>
     </div>
   </section>
 
   <section class="seccion" id="problema">
     <div class="envoltura">
-      <div class="cabeza-seccion entrada">
+      <div class="cabeza" data-rev>
         <span class="etiqueta">El problema real</span>
-        <h2>El problema no es vender. Es todo lo que pasa después</h2>
-        <p>En un colmado dominicano la caja se para por tres cosas: la señal, el papel y la memoria. PediPOS ataca las tres.</p>
+        <h2>El problema no es vender. Es todo lo que pasa después.</h2>
+        <p>En un negocio de barrio la venta se resuelve rápido. Lo que se complica es anotarla, cobrarla y que cuadre al final del día.</p>
       </div>
       <div class="rejilla-3">
-        <article class="tarjeta entrada">
+        <article class="tarjeta" data-rev>
           <span class="num">01</span>
           <h3>Se cae el internet y se para la caja</h3>
-          <p>Cada venta se guarda primero en el teléfono. Cuando vuelve la señal, se sincroniza sola. La venta nunca espera a la nube.</p>
+          <p>PediPOS guarda cada venta en el teléfono. Cuando vuelve la señal, todo sube solo. La caja no se detiene.</p>
         </article>
-        <article class="tarjeta entrada">
+        <article class="tarjeta" data-rev data-retraso="1">
           <span class="num">02</span>
           <h3>Anotar pedidos a mano</h3>
-          <p>El talonario se llena tocando el catálogo o dictando la venta en voz alta. Se acabó el papel que se pierde debajo del mostrador.</p>
+          <p>El talonario se llena tocando los productos o dictando la venta en voz alta. Nada de papeles que se pierden.</p>
         </article>
-        <article class="tarjeta entrada">
+        <article class="tarjeta" data-rev data-retraso="2">
           <span class="num">03</span>
           <h3>No saber cómo va el día</h3>
-          <p>Ventas, ITBIS, ganancia, inventario y quién debe, en una sola pantalla que se entiende sin ser contador.</p>
+          <p>Ventas, ITBIS, ganancia, créditos y lo que hay en inventario, en una pantalla que se entiende sin ser contador.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="seccion" id="como">
+  <section class="seccion" id="como" style="background:linear-gradient(180deg,#f8f7f2,#fbfaf5)">
     <div class="envoltura">
-      <div class="cabeza-seccion entrada">
+      <div class="cabeza" data-rev>
         <span class="etiqueta">Cómo funciona</span>
-        <h2>Tres pasos, sin manual</h2>
-        <p>Está pensado para venderse solo: si sabes cobrar en tu negocio, sabes usar PediPOS.</p>
+        <h2>Tres pasos y la venta está cobrada.</h2>
       </div>
       <div class="pasos">
-        <article class="paso entrada">
+        <article class="paso" data-rev>
           <h3>Abre el talonario</h3>
-          <p>Elige los productos del catálogo o dicta la venta. El sistema entiende cantidades y precios y arma las líneas.</p>
+          <p>Entra desde el navegador, sin instalar nada. Elige los productos del catálogo con fotos o dicta la venta por voz.</p>
         </article>
-        <article class="paso entrada">
+        <article class="paso" data-rev data-retraso="1">
           <h3>Cobra</h3>
-          <p>Efectivo, transferencia o a crédito con fecha de pago. Si es a crédito, queda en la cuenta del cliente con su abono.</p>
+          <p>Efectivo, transferencia o a crédito con fecha de pago. El cliente queda con su cuenta y su historial.</p>
         </article>
-        <article class="paso entrada">
+        <article class="paso" data-rev data-retraso="2">
           <h3>Factura</h3>
           <p>Si el negocio está certificado, el comprobante se firma y se envía a la DGII. Si no, la venta igual queda registrada.</p>
         </article>
@@ -151,240 +200,249 @@
     </div>
   </section>
 
-  <section class="seccion" id="vitrina">
+  <section class="seccion" id="pantallas">
     <div class="envoltura">
-      <div class="cabeza-seccion entrada">
+      <div class="cabeza" data-rev>
         <span class="etiqueta">Por dentro</span>
-        <h2>Así se ve trabajando</h2>
-        <p>Pantallas reales de la aplicación, con un colmado de ejemplo.</p>
+        <h2>Así se ve trabajar en PediPOS.</h2>
+        <p>Interfaces reales de la aplicación, dibujadas aquí mismo para que se vean nítidas en cualquier pantalla.</p>
       </div>
+
       <div class="vitrina">
-        <article class="pieza">
-          <div class="pieza-texto entrada">
-            <h3>El talonario que se llena solo</h3>
-            <p>Dictas «tres libras de arroz y dos leches» y las líneas aparecen con su cantidad y su precio. También puedes tocar el producto y ajustar.</p>
-            <ul>
-              <li>Voz, toque o teclado, lo que te salga más rápido</li>
-              <li>ITBIS calculado al instante y el total siempre a la vista</li>
-              <li>El chip FISCAR avisa que la venta saldrá con comprobante</li>
-            </ul>
+        <article class="pieza" data-rev>
+          <div class="pieza-txt">
+            <span>Catálogo</span>
+            <h3>Tu inventario, con fotos y precios al día</h3>
+            <p>Cada producto con su foto, su unidad y su precio. Busca, filtra por categoría y toca para sumar al talonario.</p>
           </div>
-          <div class="entrada">
-            <div class="marco movil">
-              <img src="img/panel-movil.webp" width="900" height="1620" alt="Talonario de PediPOS en un teléfono" loading="lazy" decoding="async">
+          <div class="ui-cat" aria-hidden="true">
+            <div class="ui-buscador"><svg><use href="#i-search"/></svg> Buscar producto</div>
+            <div class="ui-chips"><span class="on">Todos</span><span>Granos</span><span>Lácteos</span><span>Despensa</span></div>
+            <div class="ui-prods">
+              <div class="ui-prod"><img src="img/prod-arroz.webp" alt="" width="300" height="300" loading="lazy"><div><b>Arroz Campo</b><small>libra · 200 disp.</small><span>RD$45</span></div></div>
+              <div class="ui-prod"><img src="img/prod-habichuelas.webp" alt="" width="300" height="300" loading="lazy"><div><b>Habichuelas Rojas</b><small>libra · 80 disp.</small><span>RD$60</span></div></div>
+              <div class="ui-prod"><img src="img/prod-leche.webp" alt="" width="300" height="300" loading="lazy"><div><b>Leche Evaporada</b><small>unidad · 40 disp.</small><span>RD$75</span></div></div>
+              <div class="ui-prod"><img src="img/prod-huevos.webp" alt="" width="300" height="300" loading="lazy"><div><b>Huevos</b><small>unidad · 300 disp.</small><span>RD$8</span></div></div>
+              <div class="ui-prod"><img src="img/prod-aceite.webp" alt="" width="300" height="300" loading="lazy"><div><b>Aceite</b><small>unidad · 25 disp.</small><span>RD$180</span></div></div>
+              <div class="ui-prod"><img src="img/prod-azucar.webp" alt="" width="300" height="300" loading="lazy"><div><b>Azúcar</b><small>libra · 120 disp.</small><span>RD$40</span></div></div>
             </div>
           </div>
         </article>
 
-        <article class="pieza invertida">
-          <div class="pieza-texto entrada">
-            <h3>Tu catálogo, con fotos y precios de verdad</h3>
-            <p>Arranca con 107 productos del colmado dominicano, cada uno con su foto. El precio y el stock son tuyos; el nombre y la foto se mantienen al día.</p>
-            <ul>
-              <li>Categorías con foto propia, que se sincroniza entre equipos</li>
-              <li>El catálogo se ordena por lo que más vendes</li>
-              <li>Buscador y filtro por categoría en un toque</li>
-            </ul>
+        <article class="pieza" data-rev data-retraso="1">
+          <div class="pieza-txt">
+            <span>Analítica</span>
+            <h3>Los números del día, sin sacar cuentas</h3>
+            <p>Ventas, tickets, ITBIS, crédito pendiente y ganancia. Con gráficos que muestran qué días se vende más.</p>
           </div>
-          <div class="entrada">
-            <div class="marco">
-              <img src="img/catalogo-pc.webp" width="1400" height="875" alt="Catálogo de productos de PediPOS en pantalla de computadora" loading="lazy" decoding="async">
+          <div class="ui-panel" aria-hidden="true">
+            <div class="ui-tabs"><span>Hoy</span><span class="on">7 días</span><span>30 días</span><span>Todo</span></div>
+            <div class="ui-kpis">
+              <div class="ui-kpi"><small>Ventas</small><b>RD$18,135</b></div>
+              <div class="ui-kpi"><small>Tickets</small><b>64</b></div>
+              <div class="ui-kpi"><small>ITBIS</small><b>RD$2,766</b></div>
+              <div class="ui-kpi"><small>A crédito</small><b>RD$4,200</b></div>
             </div>
-          </div>
-        </article>
-
-        <article class="pieza">
-          <div class="pieza-texto entrada">
-            <h3>Los números del día, claros</h3>
-            <p>Ventas, ITBIS generado, crédito pendiente, ganancia e inventario a costo. Con comparación contra el período anterior.</p>
-            <ul>
-              <li>Filtros de hoy, 7 días, 30 días o todo</li>
-              <li>Lo que más se vende y cómo se paga</li>
-              <li>Sin hojas de cálculo ni cuentas a mano</li>
-            </ul>
-          </div>
-          <div class="entrada">
-            <div class="marco">
-              <img src="img/analitica-pc.webp" width="1400" height="875" alt="Pantalla de analítica de PediPOS con ventas, ITBIS y ganancia" loading="lazy" decoding="async">
-            </div>
+            <div class="ui-graf"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <p class="ui-nota">Vista de ejemplo dentro de la app</p>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="seccion" id="funciones">
+  <section class="seccion" id="funciones" style="background:linear-gradient(180deg,#fbfaf5,#f8f7f2)">
     <div class="envoltura">
-      <div class="cabeza-seccion entrada">
+      <div class="cabeza" data-rev>
         <span class="etiqueta">Funciones</span>
-        <h2>Todo lo que la caja necesita, en el teléfono</h2>
-        <p>Nada de módulos que no vas a usar. Lo que sí se usa todos los días, resuelto.</p>
+        <h2>Todo lo que la caja necesita, en un solo lugar.</h2>
+        <p>Sin módulos de más ni letras pequeñas: lo que un negocio de barrio usa todos los días.</p>
       </div>
       <div class="bento">
-        <article class="celda ancha entrada">
-          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v5"/></svg></i>
+        <article class="ficha doble destacada" data-rev>
+          <span class="ico"><svg><use href="#i-mic"/></svg></span>
           <h3>Venta por voz</h3>
-          <p>Hablas normal y el talonario se arma. Funciona con el teléfono en la mano o a manos libres detrás del mostrador, sin dejar de atender.</p>
+          <p>Dicta "dos libras de arroz y una leche" y el talonario se arma solo. Los controles de voz están pensados para usarse con una mano y con ruido alrededor.</p>
         </article>
-        <article class="celda entrada">
-          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 20 0"/><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><path d="M12 20h.01"/></svg></i>
+        <article class="ficha" data-rev data-retraso="1">
+          <span class="ico"><svg><use href="#i-wifi-off"/></svg></span>
           <h3>Sin internet</h3>
-          <p>Vende con el modo avión activado. Todo se guarda en el equipo y sube cuando vuelve la señal.</p>
+          <p>La venta se guarda en el equipo y se sincroniza al volver la señal.</p>
         </article>
-        <article class="celda entrada">
-          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h9l7 7v9H4z"/><path d="M8 12h5"/><path d="M8 16h7"/></svg></i>
-          <h3>Comprobantes FISCAR</h3>
-          <p>Emisión e-CF con firma del certificado del comercio, secuencias controladas y seguimiento del envío.</p>
+        <article class="ficha" data-rev data-retraso="2">
+          <span class="ico"><svg><use href="#i-shield"/></svg></span>
+          <h3>FISCAR</h3>
+          <p>Comprobantes electrónicos firmados y enviados a la DGII.</p>
         </article>
-        <article class="celda entrada">
-          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M17 8h4"/><path d="M19 6v4"/></svg></i>
+        <article class="ficha" data-rev>
+          <span class="ico"><svg><use href="#i-users"/></svg></span>
           <h3>Clientes y crédito</h3>
-          <p>Quién debe, cuánto y desde cuándo. Abonos, estado de cuenta y aviso cuando el pago está por vencer.</p>
+          <p>Abonos, estado de cuenta y avisos de lo que está por vencer.</p>
         </article>
-        <article class="celda entrada">
-          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></i>
-          <h3>Suplidores y compras</h3>
-          <p>Compras al contado o a crédito con fecha de pago, saldo por suplidor y recordatorio un día antes del vencimiento.</p>
+        <article class="ficha" data-rev data-retraso="1">
+          <span class="ico"><svg><use href="#i-truck"/></svg></span>
+          <h3>Suplidores</h3>
+          <p>Compras, saldo y fecha de pago, con recordatorio un día antes.</p>
         </article>
-        <article class="celda entrada">
-          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3"/><path d="M3 12h18"/></svg></i>
+        <article class="ficha" data-rev data-retraso="2">
+          <span class="ico"><svg><use href="#i-box"/></svg></span>
           <h3>Inventario real</h3>
-          <p>Stock, costo y precio por producto, con las entradas de las compras y el conteo que de verdad tiene el negocio.</p>
+          <p>Conteo de existencias, costo y categorías con su propia foto.</p>
         </article>
-        <article class="celda entrada">
-          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></i>
-          <h3>Analítica del negocio</h3>
-          <p>Ventas, ITBIS, ganancia y crédito pendiente, con comparación contra el período anterior.</p>
+        <article class="ficha doble" data-rev data-retraso="3">
+          <span class="ico"><svg><use href="#i-chart"/></svg></span>
+          <h3>Analítica que se entiende</h3>
+          <p>Cuánto vendiste, cuánto es ITBIS, cuánto está a crédito y cuánto ganaste. Sin exportar nada a Excel.</p>
         </article>
-        <article class="celda ancha entrada">
-          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 0 1 .6-8 5.5 5.5 0 0 1 10.5 1.5A3.5 3.5 0 0 1 17.5 18H7z"/><path d="M12 12v5"/><path d="M9.5 14.5 12 12l2.5 2.5"/></svg></i>
-          <h3>Respaldo en tu propia nube</h3>
-          <p>Las facturas quedan en la cuenta de nube del comerciante, en carpetas por año y mes. Google Drive también se puede elegir como destino con un clic.</p>
+        <article class="ficha doble" data-rev data-retraso="4">
+          <span class="ico"><svg><use href="#i-cloud"/></svg></span>
+          <h3>Respaldo en la nube del comerciante</h3>
+          <p>Las facturas se guardan en la cuenta Puter del propio negocio, en carpetas por año y mes. Drive queda como opción secundaria.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="fiscal" id="fiscar">
+  <section class="seccion fiscal oscuro" id="fiscar">
     <div class="envoltura">
-      <div class="entrada">
-        <span class="etiqueta">FISCAR</span>
-        <h2>Facturar electrónico sin dolores de cabeza</h2>
-        <p class="lead">El comprobante electrónico es obligatorio para cada vez más negocios. PediPOS lo integra en la misma venta, con las verificaciones antes de enviar nada a la DGII.</p>
+      <div data-rev>
+        <span class="etiqueta">FISCAR · Facturación electrónica</span>
+        <h2>Facturar electrónico no tiene por qué ser un dolor de cabeza.</h2>
+        <p class="intro">PediPOS hace las revisiones antes de enviar nada, para que el comprobante salga bien desde el primer intento.</p>
       </div>
       <div class="fiscal-lista">
-        <div class="fiscal-item entrada"><b>14 revisiones antes de enviar</b><span>RNC, razón social, dirección, provincia y municipio, formato y rango del e-NCF, vencimiento, certificado y clave.</span></div>
-        <div class="fiscal-item entrada"><b>Prueba real antes de producción</b><span>Se emite un comprobante de prueba contra el ambiente de certificación y se revisa la respuesta de la DGII.</span></div>
-        <div class="fiscal-item entrada"><b>Firma y seguimiento</b><span>El XML se firma con el certificado del comercio y el envío se sigue por su TrackId hasta el estado final.</span></div>
-        <div class="fiscal-item entrada"><b>Rechazos explicados</b><span>Si la DGII rechaza, se muestra el motivo en palabras claras y se corrige y reenvía sin empezar de cero.</span></div>
+        <article class="fiscal-item" data-rev>
+          <span class="marca-num">1</span>
+          <div><h3>Catorce revisiones antes de enviar</h3><p>RNC, razón social, dirección, ambiente, formato del e-NCF, secuencia en rango, vencimiento y certificado. Si algo falta, se dice antes y no después.</p></div>
+        </article>
+        <article class="fiscal-item" data-rev data-retraso="1">
+          <span class="marca-num">2</span>
+          <div><h3>Prueba real contra la DGII</h3><p>Antes de pasar a producción se envía un comprobante de prueba y se confirma que la DGII lo acepta, con su TrackId.</p></div>
+        </article>
+        <article class="fiscal-item" data-rev data-retraso="2">
+          <span class="marca-num">3</span>
+          <div><h3>Firma y seguimiento</h3><p>El XML se firma con el certificado del comercio y se consulta el estado del envío hasta que queda aceptado.</p></div>
+        </article>
+        <article class="fiscal-item" data-rev data-retraso="3">
+          <span class="marca-num">4</span>
+          <div><h3>Rechazos explicados</h3><p>Cuando la DGII rechaza, PediPOS dice qué corregir y permite reenviar sin repetir el número.</p></div>
+        </article>
       </div>
-      <p class="fiscal-nota">La certificación se hace acompañado: revisamos el RNC, el certificado digital y la secuencia autorizada antes de pasar a producción. Ningún comprobante se inventa ni se envía sin pasar por esas verificaciones.</p>
+      <div class="fiscal-pie" data-rev>
+        <a class="btn btn-lima" href="https://wa.me/18296469885?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20facturaci%C3%B3n%20electr%C3%B3nica%20en%20PediPOS">Consultar mi caso</a>
+        <p>La certificación se hace acompañado: revisamos el RNC, el certificado y la secuencia antes de pasar a producción.</p>
+      </div>
     </div>
   </section>
 
   <section class="seccion" id="publico">
     <div class="envoltura">
-      <div class="cabeza-seccion entrada">
+      <div class="cabeza" data-rev>
         <span class="etiqueta">Para quién es</span>
-        <h2>Hecho para el mostrador dominicano</h2>
-        <p>Si vendes de frente al cliente y cobras en el día, PediPOS encaja.</p>
+        <h2>Si vendes en mostrador, es para ti.</h2>
       </div>
-      <div class="chips entrada">
-        <span class="chip">Colmados</span>
-        <span class="chip">Minimarkets</span>
-        <span class="chip">Almacenes</span>
-        <span class="chip">Ventorrillos</span>
-        <span class="chip">Salones y barberías</span>
-        <span class="chip">Ferreterías</span>
-        <span class="chip">Tiendas de barrio</span>
+      <div class="chips" data-rev data-retraso="1">
+        <span>Colmados</span>
+        <span>Minimarkets</span>
+        <span>Almacenes</span>
+        <span>Ventorrillos</span>
+        <span>Tiendas de barrio</span>
+        <span>Bodegas</span>
       </div>
-      <div class="empresa entrada" style="margin-top:34px">
-        <div>
-          <h3>Quién está detrás</h3>
-          <p style="margin-top:10px"><b>DGTech</b> desarrolla PediPOS en República Dominicana. Nació de un problema concreto del comercio de aquí: la caja se para cuando se cae el internet y el papeleo fiscal se come el tiempo del negocio.</p>
-          <p style="margin-top:10px">Trabajamos con comerciantes reales, uno por uno, revisando su operación antes de encender la facturación electrónica.</p>
-        </div>
-        <div>
-          <p><b>Contacto directo</b></p>
-          <p style="margin-top:8px"><a href="https://wa.me/18296469885" rel="noopener">WhatsApp 829-646-9885</a></p>
-          <p><a href="mailto:domingoguerra688@gmail.com">domingoguerra688@gmail.com</a></p>
-          <p style="margin-top:8px;font-size:0.88rem">Lunes a sábado, 8:00 AM a 8:00 PM</p>
-        </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="empresa" style="background:linear-gradient(180deg,#f8f7f2,#fbfaf5)">
+    <div class="envoltura empresa">
+      <div data-rev>
+        <span class="etiqueta">Quién está detrás</span>
+        <h2>Hecho en República Dominicana, por gente que conoce el mostrador.</h2>
+        <p>PediPOS nació de un problema concreto del comercio dominicano: la caja se detiene cuando se cae el internet y la factura electrónica se vuelve un trámite aparte.</p>
+        <p>Lo construye Domingo.tech, un estudio de software dominicano enfocado en herramientas de operación para negocios pequeños y medianos.</p>
       </div>
+      <aside class="empresa-datos" data-rev data-retraso="1">
+        <b>Domingo.tech</b>
+        <span>CEO y fundador: Domingo Guerra</span>
+        <ul>
+          <li><svg><use href="#i-pin"/></svg> República Dominicana</li>
+          <li><svg><use href="#i-wa"/></svg> <a href="https://wa.me/18296469885">829-646-9885</a></li>
+          <li><svg><use href="#i-mail"/></svg> <a href="mailto:domingoguerra688@gmail.com">domingoguerra688@gmail.com</a></li>
+        </ul>
+      </aside>
     </div>
   </section>
 
   <section class="seccion" id="preguntas">
     <div class="envoltura">
-      <div class="cabeza-seccion entrada">
+      <div class="cabeza centrada" data-rev>
         <span class="etiqueta">Preguntas frecuentes</span>
-        <h2>Lo que preguntan antes de empezar</h2>
+        <h2>Lo que suelen preguntar antes de empezar.</h2>
       </div>
       <div class="faq">
-        <details class="entrada">
+        <details data-rev>
           <summary>¿Necesito internet para vender?</summary>
-          <p>No. Cada venta se guarda en el teléfono y se sincroniza cuando vuelve la señal. Solo necesitas conexión para enviar comprobantes a la DGII y para ver los datos en otro equipo.</p>
+          <p>No. La venta se guarda en el teléfono y se sincroniza cuando vuelve la señal. El internet hace falta para enviar comprobantes a la DGII y para ver los datos en otro equipo.</p>
         </details>
-        <details class="entrada">
-          <summary>¿Sirve para mi tipo de negocio?</summary>
-          <p>Está hecho para venta de mostrador: colmados, minimarkets, almacenes, ventorrillos, salones, barberías y ferreterías. Si cobras productos o servicios en el día, encaja.</p>
+        <details data-rev>
+          <summary>¿Sirve para mi negocio?</summary>
+          <p>Está pensado para negocios que venden en mostrador: colmados, minimarkets, almacenes, ventorrillos, tiendas de barrio y bodegas.</p>
         </details>
-        <details class="entrada">
+        <details data-rev>
           <summary>¿Emite comprobantes electrónicos?</summary>
-          <p>Sí, siempre que el negocio esté habilitado ante la DGII y cuente con su certificado digital. PediPOS hace las revisiones previas, la prueba de certificación y el envío con seguimiento.</p>
+          <p>Sí, cuando el negocio está certificado ante la DGII y cuenta con su certificado digital. Si todavía no está certificado, la venta se registra igual y se puede activar la facturación después.</p>
         </details>
-        <details class="entrada">
+        <details data-rev>
           <summary>¿Qué pasa si cambio de teléfono?</summary>
-          <p>El perfil del negocio se restaura en el equipo nuevo con el RNC, el usuario y el PIN: se traen los ajustes, los usuarios y los datos comerciales. El certificado se vuelve a subir cifrado, porque la llave nunca viaja sin protección.</p>
+          <p>El perfil del negocio se restaura con el RNC, el usuario y el PIN. El certificado digital se vuelve a cargar cifrado en el equipo nuevo, porque la llave privada no se copia sola.</p>
         </details>
-        <details class="entrada">
-          <summary>¿Puedo tener más de una caja?</summary>
-          <p>Sí. Cada caja pide su bloque de números de comprobante al servidor, así dos equipos nunca emiten el mismo e-NCF.</p>
+        <details data-rev>
+          <summary>¿Puedo tener dos cajas al mismo tiempo?</summary>
+          <p>Sí. La secuencia de comprobantes se reserva por bloques en el servidor, de modo que dos equipos no repiten el mismo número.</p>
         </details>
-        <details class="entrada">
+        <details data-rev>
           <summary>¿Cuánto cuesta?</summary>
-          <p>Depende del tamaño del negocio y del volumen de comprobantes. Se conversa por WhatsApp y se ajusta a lo que el negocio realmente necesita, sin planes que no vas a usar.</p>
+          <p>Depende del tamaño del negocio y de cuántos comprobantes emita. Se conversa por WhatsApp y se ajusta antes de empezar.</p>
         </details>
       </div>
     </div>
   </section>
 
-  <section class="final" id="contacto">
+  <section class="seccion cierre oscuro">
     <div class="envoltura">
-      <div class="final-caja entrada">
-        <h2>Haz la primera venta en dos minutos</h2>
-        <p>Abre PediPOS desde el navegador del teléfono. No hay nada que instalar y no necesitas tarjeta para probarlo.</p>
-        <div class="acciones">
-          <a class="btn btn-claro" href="https://mingo20.github.io/pedipos/">Abrir PediPOS</a>
-          <a class="btn btn-secundario" href="https://wa.me/18296469885" rel="noopener" style="border-color:rgba(247,247,242,.35);color:#f7f7f2">Hablar con DGTech</a>
-        </div>
+      <h2 data-rev>Abre PediPOS y haz la primera venta en dos minutos.</h2>
+      <p data-rev data-retraso="1">No hay que instalar nada ni contratar un técnico. Entra desde el navegador del teléfono.</p>
+      <div class="acciones" data-rev data-retraso="2">
+        <a class="btn btn-lima" href="https://mingo20.github.io/pedipos/">Abrir PediPOS <svg width="17" height="17"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-fantasma" href="https://wa.me/18296469885">Escribir por WhatsApp</a>
       </div>
     </div>
   </section>
-
 </main>
 
 <footer class="pie">
   <div class="envoltura">
-    <div>
-      <div class="marca" style="margin-bottom:10px">
-        <img src="../img/logo-192.png" alt="" width="32" height="32" loading="lazy">
-        <span><b>Pedi</b><i>POS</i></span>
-      </div>
-      <p class="pie-legal">Punto de venta y facturación electrónica para el comercio dominicano. Hecho por DGTech, República Dominicana.</p>
+    <div class="pie-arriba">
+      <a class="pie-marca" href="#inicio">
+        <span class="marca-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#08140f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-5 3.5 3.5L20 8"/><path d="M4 20h16"/></svg></span>
+        PediPOS
+      </a>
+      <nav class="pie-nav" aria-label="Enlaces del pie">
+        <a href="#como">Cómo funciona</a>
+        <a href="#pantallas">Pantallas</a>
+        <a href="#funciones">Funciones</a>
+        <a href="#fiscar">FISCAR</a>
+        <a href="#preguntas">Preguntas</a>
+        <a href="https://mingo20.github.io/pedipos/">Abrir app</a>
+      </nav>
     </div>
-    <nav class="pie-enlaces" aria-label="Enlaces del pie">
-      <a href="https://mingo20.github.io/pedipos/">Abrir app</a>
-      <a href="https://wa.me/18296469885" rel="noopener">WhatsApp</a>
-      <a href="mailto:domingoguerra688@gmail.com">Correo</a>
-      <a href="https://github.com/Mingo20/pedipos" rel="noopener">GitHub</a>
-    </nav>
-  </div>
-  <div class="envoltura" style="margin-top:18px">
-    <p class="pie-legal">© 2026 DGTech. Todos los derechos reservados.</p>
+    <div class="pie-abajo">
+      <span>© 2026 Domingo.tech · República Dominicana</span>
+      <span>PediPOS es un producto de Domingo.tech</span>
+    </div>
+    <div class="pie-wordmark" aria-hidden="true">PediPOS</div>
   </div>
 </footer>
 
-<script src="app.js" defer></script>
+<script src="app.js"></script>
 </body>
 </html>
