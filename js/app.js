@@ -1043,7 +1043,7 @@
         <div class="tick-h"><span>PRODUCTO</span><span>CANTIDAD</span><span>PRECIO</span><span>TOTAL</span></div>
         <div class="tick-b" id="tickb">${n ? c.lines.map(lineRow).join("") : (manual ? "" : '<div class="tick-empty">Toca + para agregar items</div>')}${manual ? manualRow() : ""}</div>
         <div class="tick-f">
-          <div class="itbis-r"><span>ITBIS${c.itbis ? '<i class="ecf-chip">e-CF</i>' : ""}</span><button class="sw ${c.itbis ? "on" : ""}" id="swItbis" aria-label="ITBIS"></button></div>
+          <div class="itbis-r"><span>ITBIS${c.itbis ? '<i class="ecf-chip">FISCAR</i>' : ""}</span><button class="sw ${c.itbis ? "on" : ""}" id="swItbis" aria-label="ITBIS"></button></div>
           <div class="line"><span>Subtotal</span><span id="vSub">${money(t.subtotal)}</span></div>
           ${(c.itbis && window.PPFiscal && window.PPFiscal.activo()) ? `<div class="line it"><span>ITBIS (${Math.round(rate() * 100)}%)</span><span id="vIt">+${money(t.itbis)}</span></div>` : ""}
           <div class="tot"><span>TOTAL A COBRAR</span><b id="vTot">${money(t.total)}</b></div>
@@ -1106,7 +1106,7 @@
       const on = !!cart().itbis, chip = eti.querySelector(".ecf-chip");
       sw.classList.toggle("on", on);
       sw.setAttribute("aria-pressed", on ? "true" : "false");
-      if (on && !chip) { const i = document.createElement("i"); i.className = "ecf-chip"; i.textContent = "e-CF"; eti.appendChild(i); }
+      if (on && !chip) { const i = document.createElement("i"); i.className = "ecf-chip"; i.textContent = "FISCAR"; eti.appendChild(i); }
       else if (on && chip && chip.textContent !== "e-CF") chip.textContent = "e-CF";
       else if (!on && chip) chip.remove();
     };
