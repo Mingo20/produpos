@@ -1,7 +1,7 @@
 /* ProduPOS service worker: red primero para tener siempre la ultima version, cache como respaldo sin internet. */
-const V = "produpos-v137";
+const V = "produpos-v138";
 const ASSETS = ["./", "index.html", "manifest.json", "img/logo-96.png", "img/logo-192.png", "img/logo-512.png", "img/logo-maskable-512.png",
-  "css/app.css?v=137", "js/vista.js?v=137", "js/ruta.js?v=137", "js/store.js?v=137", "js/catalogo-dr.js?v=137", "js/sync.js?v=137", "js/voice.js?v=137", "js/extra.js?v=137", "js/ticket.js?v=137", "js/sound.js?v=137", "js/onboarding.js?v=137", "js/nube.js?v=137", "js/nubeperfil.js?v=137", "js/nubecert.js?v=137", "js/nubecert-ui.js?v=137", "js/identidad.js?v=137", "js/app.js?v=137"];
+  "css/app.css?v=138", "js/vista.js?v=138", "js/ruta.js?v=138", "js/store.js?v=138", "js/catalogo-dr.js?v=138", "js/sync.js?v=138", "js/voice.js?v=138", "js/extra.js?v=138", "js/ticket.js?v=138", "js/sound.js?v=138", "js/onboarding.js?v=138", "js/nube.js?v=138", "js/nubeperfil.js?v=138", "js/nubecert.js?v=138", "js/nubecert-ui.js?v=138", "js/identidad.js?v=138", "js/app.js?v=138"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(V).then((c) => c.addAll(ASSETS).catch(() => {})).then(() => self.skipWaiting()));
