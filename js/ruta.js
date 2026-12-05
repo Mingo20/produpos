@@ -1,4 +1,4 @@
-/* PediPOS · Rutas, enlaces profundos y boton atras
+/* ProduPOS · Rutas, enlaces profundos y boton atras
    - Cada pantalla tiene su ruta (#/catalogo, #/pedidos...). Se puede abrir directo.
    - El boton atras de Android cierra primero lo temporal (hoja, modal, barra de
      productos) y solo despues vuelve a la pantalla anterior.

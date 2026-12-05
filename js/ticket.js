@@ -1,4 +1,4 @@
-/* PediPOS: ticket en imagen y salida por impresora termica Bluetooth.
+/* ProduPOS: ticket en imagen y salida por impresora termica Bluetooth.
    Se usa desde "Venta registrada", "Ticket del pedido" y "Estado de credito". */
 (function () {
   "use strict";
@@ -338,7 +338,7 @@
     if (!navigator.bluetooth || !navigator.bluetooth.getDevices) return null;
     try {
       const guardados = await navigator.bluetooth.getDevices();
-      const nombre = localStorage.getItem("pedipos.printer") || "";
+      const nombre = localStorage.getItem("produpos.printer") || "";
       const d = guardados.find((x) => x.name === nombre) || guardados[0];
       if (!d) return null;
       const c = await canalDe(d);
@@ -357,7 +357,7 @@
     const c2 = await canalDe(aparato);
     if (!c2) throw new Error("La impresora no acepta datos");
     caract = c2;
-    if (aparato.name) localStorage.setItem("pedipos.printer", aparato.name);
+    if (aparato.name) localStorage.setItem("produpos.printer", aparato.name);
     return caract;
   }
 
@@ -630,7 +630,7 @@
     if (!navigator.bluetooth) {
       ventana({
         icono: ICO.err, tono: "err", titulo: "Bluetooth no disponible",
-        texto: "Este navegador no permite conectar impresoras. Abre PediPOS en Chrome desde un telefono Android.",
+        texto: "Este navegador no permite conectar impresoras. Abre ProduPOS en Chrome desde un telefono Android.",
         botones: [{ texto: "Entendido", tipo: "prim", alHacer: cerrarVentana }],
       });
       return;

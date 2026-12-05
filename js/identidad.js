@@ -1,4 +1,4 @@
-/* PediPOS · Identidad, propietarios y cajeros (cliente)
+/* ProduPOS · Identidad, propietarios y cajeros (cliente)
  *
  * Regla de oro: la nube COMPLEMENTA. Si no hay internet o el servicio no
  * responde, el comerciante sigue vendiendo. El permiso local firmado, con su
@@ -11,7 +11,7 @@
 (function (global) {
   "use strict";
 
-  var BASE = "https://pedipos-identidad.domingoguerra688.workers.dev";
+  var BASE = "https://produpos-identidad.domingoguerra688.workers.dev";
   var K = {
     sesion: "pp:id:sesion:v1",
     permiso: "pp:id:permiso:v1",
@@ -256,7 +256,7 @@
     view.innerHTML =
       '<section class="id-hero">' +
         '<div class="id-hero-t"><span class="id-pill off">Cuenta</span></div>' +
-        "<h2>Tu cuenta en PediPOS</h2>" +
+        "<h2>Tu cuenta en ProduPOS</h2>" +
         "<p>Crea la cuenta del negocio o entra con la tuya. Los cajeros entran con una invitación del propietario.</p>" +
       "</section>" +
       '<section class="id-card">' +
@@ -469,7 +469,7 @@
       var d = await invitar(48);
       if (d.ok) {
         UI().toast && UI().toast("Invitación creada");
-        if (navigator.share) { try { await navigator.share({ title: "Invitación a PediPOS", text: "Únete como cajero con este código: " + d.invitacion.codigo }); } catch (e) {} }
+        if (navigator.share) { try { await navigator.share({ title: "Invitación a ProduPOS", text: "Únete como cajero con este código: " + d.invitacion.codigo }); } catch (e) {} }
         cargar();
       } else UI().toast && UI().toast(d.error || "No se pudo invitar");
     };

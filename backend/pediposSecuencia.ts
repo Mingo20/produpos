@@ -1,4 +1,4 @@
-// PediPOS · Reparto de numeros e-NCF y perfil restaurable (microservicio Deno)
+// ProduPOS · Reparto de numeros e-NCF y perfil restaurable (microservicio Deno)
 // Entrada: POST JSON { accion, rnc, ... }   Salida: JSON { ok, ... }
 //
 // COMO REPARTE SIN PERDER NI REPETIR NUMEROS
@@ -165,7 +165,7 @@ Deno.serve(async (req) => {
   const db = createClientFromRequest(req).asServiceRole;
   try {
     switch (b.accion) {
-      case "ping": return json({ ok: true, servicio: "pediposSecuencia" });
+      case "ping": return json({ ok: true, servicio: "produposSecuencia" });
       case "secuencia.reservar": return json(await reservar(db, b));
       case "secuencia.estado": return json(await estado(db, b));
       case "secuencia.configurar": return json(await configurar(db, b));

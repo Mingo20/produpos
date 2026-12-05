@@ -59,7 +59,7 @@
 - Sin cambios en el procesamiento de pedidos, el talonario, la sincronizacion ni la facturacion electronica: solo interfaz, disposicion, gestos y la experiencia de voz.
 
 ## 2.14.0 (v125)
-- Reparto de numeros e-NCF sin perdidas: servicio propio `pediposSecuencia` (copia en backend/). Probado con 2 a 8 cajas a la vez: sin duplicados ni numeros perdidos.
+- Reparto de numeros e-NCF sin perdidas: servicio propio `produposSecuencia` (copia en backend/). Probado con 2 a 8 cajas a la vez: sin duplicados ni numeros perdidos.
 - La emision ahora SI usa el bloque reservado (antes preguntaba por una funcion inexistente y caia al contador local).
 - Sin numeros y sin red: no se emite, la venta sigue como ticket normal y el e-NCF no cambia.
 - Corregido un candado que podia dejar a una caja sin pedir mas numeros; un bloque nuevo ya no se pierde si aun quedan numeros.
@@ -91,14 +91,14 @@
 - 20 productos nuevos de colmado dominicano: Yautia, Name, Guineo, Lechuga, Remolacha, Pimiento Verde, Apio, Bacalao, Longaniza, Yogurt, Crema de Leche, Sopa en Sobre, Vinagre, Salsa Picante, Gelatina, Cereal de Maiz, Jugo en Polvo, Bebida Energizante, Papel Toalla y Pasta Dental.
 - Sin cambios en el procesamiento de pedidos, el inventario, el talonario ni la facturacion electronica.
 
-# Historial de cambios · PediPOS
+# Historial de cambios · ProduPOS
 
 Todas las versiones notables de este proyecto. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el versionado es [SemVer](https://semver.org/lang/es/).
 
 ## [3.1.0] - 2026-12-02
 
 ### Anadido · Identidad, propietarios y cajeros (Cloudflare)
-- Servicio `pedipos-identidad` en Cloudflare Workers + D1: registro, login,
+- Servicio `produpos-identidad` en Cloudflare Workers + D1: registro, login,
   recuperacion, negocios, invitaciones de un solo uso, cajeros, dispositivos,
   permisos, autorizacion local firmada y sincronizacion idempotente.
 - Pantalla **Cuenta** en la barra lateral de PC y en el menu del telefono: alta,
@@ -209,7 +209,7 @@ Todas las versiones notables de este proyecto. El formato sigue [Keep a Changelo
 - El boton flotante (+) baja un poco mas en Clientes, Suplidores e Inventario.
 - **Soporte**: el boton dice "Escribir WhatsApp" y se ocultaron los datos de contacto y el horario.
 - **Configuracion**: las subpantallas se abren sin el encabezado principal ni la barra inferior, la cabecera pierde el fondo blanco y el boton de volver queda en la esquina izquierda.
-- Cache del service worker a `pedipos-v113`.
+- Cache del service worker a `produpos-v113`.
 
 ## [2.8.0] - 2026-11-22
 
@@ -227,7 +227,7 @@ Todas las versiones notables de este proyecto. El formato sigue [Keep a Changelo
 - La cabecera del detalle de cliente y de suplidor pierde el fondo blanco; nombre y direccion a la izquierda y WhatsApp a la derecha.
 - El boton de filtro queda pegado a la esquina derecha en clientes y suplidores.
 - En PC, el talonario del panel de venta sube hasta la esquina interior: se quito el margen superior sobrante.
-- Cache del service worker a `pedipos-v113`.
+- Cache del service worker a `produpos-v113`.
 
 ## [2.7.0] - 2026-11-21
 
@@ -240,7 +240,7 @@ Todas las versiones notables de este proyecto. El formato sigue [Keep a Changelo
 - La tarjeta superior de cliente y de suplidor ocupa todo el ancho de la pantalla en PC, tableta y telefono.
 - En movil las tarjetas y los botones ganan ancho (margen lateral de 10 px en vez de 14).
 - El boton flotante (+) baja 24 px en inventario, clientes y suplidores; la bolsa flotante y su aviso se reacomodan.
-- Cache del service worker a `pedipos-v112`.
+- Cache del service worker a `produpos-v112`.
 
 ## [2.2.0] - 2026-11-21
 
@@ -357,7 +357,7 @@ Todas las versiones notables de este proyecto. El formato sigue [Keep a Changelo
 ## [1.4.0] - 2026-11-19
 
 ### Añadido
-- **Respaldo en el Drive del comerciante** (`js/respaldo.js`): cada comprobante se sube a su propio Drive, en PediPOS Comprobantes / año / mes, con permiso `drive.file`. Se verifica leyendo de vuelta el archivo, se escribe un `indice.json` del mes con total, ultimo e-NCF y huella SHA-256, y hay restauracion desde Drive.
+- **Respaldo en el Drive del comerciante** (`js/respaldo.js`): cada comprobante se sube a su propio Drive, en ProduPOS Comprobantes / año / mes, con permiso `drive.file`. Se verifica leyendo de vuelta el archivo, se escribe un `indice.json` del mes con total, ultimo e-NCF y huella SHA-256, y hay restauracion desde Drive.
 - **Estado del respaldo en el panel de Emisores**: conectado como, respaldados, pendientes, ultimo respaldo y avisos cuando algo queda solo en el equipo.
 - **El interruptor ITBIS manda sobre la factura electronica**: encendido activa la emision y la factura sale sola al cobrar; apagado la desactiva y la venta sigue como informal. Chip "e-CF" junto al ITBIS y linea de estado en el recibo.
 

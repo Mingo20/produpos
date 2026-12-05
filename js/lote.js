@@ -1,4 +1,4 @@
-/* PediPOS · Set de pruebas DGII: carga el Excel del set, arma y firma los e-CF,
+/* ProduPOS · Set de pruebas DGII: carga el Excel del set, arma y firma los e-CF,
    los envia en orden a certecf y muestra el resultado de cada registro. */
 (function (global) {
   "use strict";

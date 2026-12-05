@@ -1,4 +1,4 @@
-/* PediPOS: interfaz. Lee siempre del espejo local; la red solo sincroniza. */
+/* ProduPOS: interfaz. Lee siempre del espejo local; la red solo sincroniza. */
 (function () {
   "use strict";
   const $ = (s, r = document) => r.querySelector(s);
@@ -200,7 +200,7 @@
          ["cuenta", "Cuenta", "group"],
          ["config", "Ajustes", "gear"], ["soporte", "Soporte", "help"], ["avisos", "Avisos", "bell"]]
       : TABS;
-    const marca = pc ? `<div class="dock-brand"><img src="img/logo-96.png" alt=""><b>PediPOS</b></div>` : "";
+    const marca = pc ? `<div class="dock-brand"><img src="img/logo-96.png" alt=""><b>ProduPOS</b></div>` : "";
     const contraer = "";
     d.innerHTML = marca + lista.map(([k, lb, ic]) => {
       const aria = k === "infraestructura" ? "Mi infraestructura" : lb;
@@ -213,9 +213,16 @@
       /* el acceso al panel va en silencio */
       if (b.dataset.t !== "panel") tap();
       /* el icono central abre el panel de venta con una animacion breve */
-      if (b.dataset.t === "panel" && window.animarTal) {
+      if (b.dataset.t === "panel") {
         if (tab === "panel") return;
-        window.animarTal({ ms: 1000, titulo: "Panel de venta", texto: "Abriendo el talonario...", abrir: () => go("panel") });
+        /* una sola transicion: en tablet y movil se entra directo (la vista ya anima);
+           en PC se conserva la animacion del talonario */
+        var modo = (window.PPVista && window.PPVista.modo) ? window.PPVista.modo() : "C";
+        if (modo === "A" && window.animarTal) {
+          window.animarTal({ ms: 1000, titulo: "Panel de venta", texto: "Abriendo el talonario...", abrir: () => go("panel") });
+        } else {
+          go("panel");
+        }
         return;
       }
       go(b.dataset.t);
@@ -292,7 +299,6 @@
     };
     let avFiltro = "";
     $("#view").innerHTML = `
-      <div id="avLista"></div>
       <div class="av-bar">
         <div class="search">${I.search}<input id="avq" placeholder="Buscar notificacion..." autocomplete="off"></div>
         <button class="fbtn" id="avf" aria-label="Filtrar notificaciones">${I.filtro}</button>
@@ -301,7 +307,8 @@
           <button class="fopt" data-e="vencido">Vencidas ${I.check}</button>
           <button class="fopt" data-e="proximo">Por vencer ${I.check}</button>
         </div>
-      </div>`;
+      </div>
+      <div id="avLista"></div>`;
     const pinta = (q) => {
       const t = String(q || "").toLowerCase().trim();
       const lista = av.filter((a) => (!avFiltro || a.tipo === avFiltro) &&
@@ -330,7 +337,7 @@
     const cambio = t !== tab;
     tab = t;
     if (cambio && window.PPRuta) window.PPRuta.alIr(t);
-    $("#title").textContent = "PediPOS";   /* el encabezado ya no cambia con la pantalla */
+    $("#title").textContent = "ProduPOS";   /* el encabezado ya no cambia con la pantalla */
     drawDock(); render(); $("#view").scrollTop = 0;
     if (cambio) {
       const v = $("#view"); v.classList.remove("vin"); void v.offsetWidth; v.classList.add("vin");
@@ -1691,7 +1698,7 @@
   let orderRec = false;
   /* El texto de la lista vive aparte: sobrevive a cerrar la hoja, salir o recargar la app.
      Solo se borra al confirmar el cobro o si el usuario lo vacia a mano. */
-  const ORDER_KEY = "pedipos.listaPedido";
+  const ORDER_KEY = "produpos.listaPedido";
   const orderTexto = () => { try { return localStorage.getItem(ORDER_KEY) || ""; } catch (_) { return ""; } };
   const guardarOrderTexto = (v) => { try { localStorage.setItem(ORDER_KEY, v == null ? "" : v); } catch (_) {} };
   window.PPOrder = { leer: orderTexto, borrar: () => guardarOrderTexto("") };
@@ -2702,7 +2709,7 @@
 
   /* ---------- Soporte ---------- */
   const DOC = [
-    ["book", "Introduccion a PediPOS", ["Que es PediPOS?", "Requisitos del sistema", "Planes y precios"]],
+    ["book", "Introduccion a ProduPOS", ["Que es ProduPOS?", "Requisitos del sistema", "Planes y precios"]],
     ["bolt", "Primeros pasos", ["Crear tu cuenta", "Configurar tu negocio", "Navegacion principal"]],
     ["cart", "Flujo completo de una venta", ["Venta manual", "Venta desde catalogo", "Venta por voz", "Lista de Pedido IA", "Cobro en efectivo", "Cobro a credito"]],
     ["users", "Gestion de clientes", ["Registrar clientes", "Historial de compras", "Registrar pagos", "Enviar WhatsApp"]],
@@ -2725,7 +2732,7 @@
   function renderSoporte() {
     $("#view").innerHTML = `
       <div class="hx-hero">
-        <div class="hx-tt"><div class="hx-ic">${I.help}</div><div><h2>Centro de ayuda</h2><p>Todo lo que necesitas para operar PediPOS</p></div></div>
+        <div class="hx-tt"><div class="hx-ic">${I.help}</div><div><h2>Centro de ayuda</h2><p>Todo lo que necesitas para operar ProduPOS</p></div></div>
         <div class="hx-srch">${I.search}<input id="sq" placeholder="Buscar en la ayuda" autocomplete="off"></div>
         <div class="hx-st"><span class="dot" id="svcdot"></span><span id="svc">Operativo</span></div>
       </div>
@@ -2743,7 +2750,7 @@
       <div class="hx-contact">
         <div class="hx-btns"><a href="https://wa.me/18296469885" target="_blank" rel="noopener" class="hx-b1">${I.wa} Escribir WhatsApp</a><a href="mailto:domingoguerra688@gmail.com" class="hx-b2">${I.mail} Enviar correo</a></div>
       </div>
-      <p class="hx-foot">PediPOS &middot; Sistema de gestion de pedidos para colmados, mini markets y almacenes. Hecho para el comercio dominicano.</p>`;
+      <p class="hx-foot">ProduPOS &middot; Sistema de gestion de pedidos para colmados, mini markets y almacenes. Hecho para el comercio dominicano.</p>`;
 
     /* acordeones */
     $$(".hx-acc-b").forEach((b) => (b.onclick = () => b.parentElement.classList.toggle("open")));
@@ -2803,7 +2810,7 @@
   /* ---------- Menu lateral ---------- */
   function openMenu() {
     const items = [["panel", "Panel", "ticket"], ["clientes", "Clientes", "group"], ["catalogo", "Inventario", "box"], ["proveedores", "Suplidores", "truck2"],
-      ["historial", "Pedidos", "bagnav"], ["fiscal", "Fiscal", "shield"], ["analitica", "Analitica", "chart"], ["infraestructura", "Mi infraestructura", "bolt"], ["cuenta", "Cuenta", "group"], ["soporte", "Soporte", "help"], ["config", "Configuracion", "gear"]];
+      ["historial", "Pedidos", "bagnav"], ["analitica", "Analitica", "chart"], ["infraestructura", "Mi infraestructura", "bolt"], ["soporte", "Soporte", "help"], ["config", "Configuracion", "gear"]];
     const s = sheet(`<div class="sh-h"><h2>Men&uacute;</h2><button class="sh-x flecha-lado" id="x" aria-label="Cerrar menu">${I.chev}</button></div>
       ${items.map(([k, t, ic]) => `<button class="mnu" data-g="${k}"><span class="mi">${I[ic]}</span><span>${t}</span>${I.chev}</button>`).join("")}`, null, { lado: true });
     $("#x", s).onclick = () => closeSheet();
@@ -2964,7 +2971,7 @@
     </div>`;
   }
   function cfgPie() {
-    return `<div class="cfg-foot">PediPOS · ${esc("2.7.0")}</div>`;
+    return `<div class="cfg-foot">ProduPOS · ${esc("2.7.0")}</div>`;
   }
 
   /* Mi infraestructura es su propia pantalla: se pinta al instante y los datos
@@ -2987,7 +2994,9 @@
       ["caja", "Caja y acceso", ses ? (ses.nombre + " · " + ses.rol) : "Sin sesion iniciada", "PIN, avisos, impresora y sesion"],
       ["impresora", "Ajustes de impresora", "Tickets y stickers termicos", "Texto, papel y ticket de prueba"],
       ["sync", "Sincronizacion", online ? "Conectado" : "Sin conexion", "Estado y sincronizar ahora"],
-      ["nube", "Nube y perfil", "Secuencia y cambio de equipo", "Bloques e-NCF y restauracion en equipo nuevo"]
+      ["nube", "Nube y perfil", "Secuencia y cambio de equipo", "Bloques e-NCF y restauracion en equipo nuevo"],
+      ["fiscal", "Fiscal y comprobantes", "DGII, certificados y rechazos", "Abre la pantalla Fiscal"],
+      ["cuenta", "Cuenta y cajeros", "Propietario, cajeros y dispositivos", "Abre la pantalla Cuenta"]
     ];
     if (esAdminSesion()) tarjetas.push(["admin", "Administracion", "Solo administrador", "Respaldo en Drive y comercios"]);
     $("#view").innerHTML = `<div class="cfg-hub">${tarjetas.map((t) => `<button class="cfg-card" data-s="${t[0]}">
@@ -2995,7 +3004,12 @@
         <span class="cfg-tt"><b>${esc(t[1])}</b><span>${esc(t[2])}</span></span>
         <span class="cfg-go">${I.chev}</span>
       </button>`).join("")}</div>${cfgPie()}`;
-    $$(".cfg-card").forEach((b) => (b.onclick = () => { cfgSub = b.dataset.s; renderConfig(); }));
+    $$(".cfg-card").forEach((b) => (b.onclick = () => {
+      const s = b.dataset.s;
+      /* Fiscal y Cuenta son pantallas propias: se abren desde aqui */
+      if (s === "fiscal" || s === "cuenta") { go(s); return; }
+      cfgSub = s; renderConfig();
+    }));
   }
 
   function pintarCfgSub(tipo) {
@@ -3096,7 +3110,7 @@
           <div class="line" style="font-size:13px;margin-top:10px"><span>Avisos del telefono</span><b>${window.PPAvisos ? (window.PPAvisos.permiso() === "granted" ? "activados" : "apagados") : "no disponible"}</b></div>
           <button class="btn sec" id="cavisos" style="margin-top:8px">${window.PPAvisos && window.PPAvisos.permiso() === "granted" ? "Probar un aviso" : "Activar avisos"}</button>
           <button class="btn sec" id="cbm" style="margin-top:8px">Emparejar impresora Bluetooth</button>
-          <div class="cnt" style="font-size:11.5px;margin-top:6px" id="bti">${localStorage.getItem("pedipos.printer") ? "Impresora: " + esc(localStorage.getItem("pedipos.printer")) : "Sin impresora emparejada"}</div>
+          <div class="cnt" style="font-size:11.5px;margin-top:6px" id="bti">${localStorage.getItem("produpos.printer") ? "Impresora: " + esc(localStorage.getItem("produpos.printer")) : "Sin impresora emparejada"}</div>
         </div>${cfgPie()}</div>`;
       $("#cfgBack").onclick = volver;
       $("#cr").onchange = (e) => { st.pinReq = e.target.value === "1"; S.save(); toast(st.pinReq ? "Se pedira PIN al abrir" : "Sin PIN al abrir"); };
@@ -3120,7 +3134,7 @@
       $("#view").innerHTML = `<div class="cfg-panel">
         ${cfgCabecera("Sincronizacion", "Conexion con la nube")}
         <div class="card"><h3>Donde se guardan las facturas</h3>
-          <p class="cnt" style="font-size:12.5px;margin:0 0 10px">Elige la nube donde PediPOS archiva tus comprobantes electronicos.</p>
+          <p class="cnt" style="font-size:12.5px;margin:0 0 10px">Elige la nube donde ProduPOS archiva tus comprobantes electronicos.</p>
           <div class="pp-switch" id="ppDest">
             <button class="pp-opt" data-n="puter">Puter Drive</button>
             <button class="pp-opt" data-n="google">Google Drive</button>
@@ -3144,7 +3158,7 @@
         $$("#ppDest .pp-opt").forEach((b) => b.classList.toggle("on", b.dataset.n === d));
         const t = $("#ppDestTxt");
         if (t) t.textContent = d === "puter"
-          ? "Las facturas se guardan en tu propia nube de Puter, en la carpeta PediPOS/facturas."
+          ? "Las facturas se guardan en tu propia nube de Puter, en la carpeta ProduPOS/facturas."
           : "Las facturas se guardan en tu Google Drive cuando la sincronizacion esta conectada.";
       };
       $$("#ppDest .pp-opt").forEach((b) => (b.onclick = () => {
@@ -3368,7 +3382,7 @@
     if (tab !== "panel") ocultarCatalogo();
     drawDock();   /* la navegacion se rehace en cada pantalla y al cambiar de tamano */
     const h1t = document.getElementById("title");
-    if (h1t && esPC()) h1t.textContent = TITULOS[tab] || "PediPOS";
+    if (h1t && esPC()) h1t.textContent = TITULOS[tab] || "ProduPOS";
     /* alto real del encabezado: el talonario arranca justo debajo, sin taparlo */
     const tp = document.getElementById("top");
     if (tp) document.documentElement.style.setProperty("--pp-top", Math.round(tp.getBoundingClientRect().height) + "px");
@@ -3396,7 +3410,7 @@
   }
 
   /* ---------- Tarjeta de instalacion (fija arriba hasta deslizarla o descargar) ---------- */
-  const INS_OFF = "pedipos.install.off", INS_DONE = "pedipos.install.done";
+  const INS_OFF = "produpos.install.off", INS_DONE = "produpos.install.done";
   const esStandalone = () => matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches || navigator.standalone === true;
   function esIOS() { return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); }
   function esAndroid() { return /android/i.test(navigator.userAgent); }
@@ -3455,7 +3469,7 @@
       } catch (_) { r = null; }
       if (r && r.outcome === "accepted") {
         window.__ppInstallPrompt = null; localStorage.setItem(INS_DONE, "1");
-        cerrar(); toast("Instalando PediPOS..."); return;
+        cerrar(); toast("Instalando ProduPOS..."); return;
       }
       if (r && r.outcome === "dismissed") { toast("Toca Descargar cuando quieras instalarla"); return; }
       guiaInstalar();
@@ -3474,7 +3488,7 @@
       : esAndroid()
         ? ["Abre el menu del navegador (los tres puntos arriba a la derecha).", "Toca Instalar aplicacion o Anadir a pantalla principal.", "Confirma con Instalar."]
         : ["Abre el menu del navegador.", "Busca Instalar aplicacion o Anadir a pantalla principal.", "Confirma con Instalar."];
-    const s = sheet(`<div class="sh-h"><h2>Instalar PediPOS</h2><button class="sh-x" id="x">${I.xDown}</button></div>
+    const s = sheet(`<div class="sh-h"><h2>Instalar ProduPOS</h2><button class="sh-x" id="x">${I.xDown}</button></div>
       <p class="cnt" style="margin:0 0 12px">Queda como una app en tu telefono y abre sin internet.</p>
       <div class="iguide">${pasos.map((t, i) => `<div class="st"><span class="n">${i + 1}</span><p>${esc(t)}</p></div>`).join("")}</div>
       <button class="big" id="iok" style="width:100%;margin-top:16px">${I.check} Entendido</button>`);
@@ -3576,6 +3590,6 @@
     if (e.data && e.data.aviso) go(e.data.aviso);
   });
   addEventListener("pp:installable", () => { const b = $("#instbar"); if (b && b.hidden && !localStorage.getItem(INS_DONE)) { localStorage.removeItem(INS_OFF); b.hidden = false; } });
-  addEventListener("pp:installed", () => { localStorage.setItem(INS_DONE, "1"); const b = $("#instbar"); if (b) { b.hidden = true; } toast("PediPOS instalada"); });
+  addEventListener("pp:installed", () => { localStorage.setItem(INS_DONE, "1"); const b = $("#instbar"); if (b) { b.hidden = true; } toast("ProduPOS instalada"); });
   if (db().settings.pinReq && !db().session) setTimeout(loginScreen, 260);
 })();

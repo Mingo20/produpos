@@ -1,4 +1,4 @@
-/* PediPOS Fiscal · pantalla de facturacion electronica (DGII)
+/* ProduPOS Fiscal · pantalla de facturacion electronica (DGII)
  * Se engancha como pestaña "Fiscal" y guarda todo en el espejo local (PPStore).
  * El comerciante configura una sola vez: RNC, datos, secuencia y certificado.
  */
@@ -252,7 +252,7 @@
 
   /* ---------- identidad del equipo: una secuencia pertenece a un solo emisor ---------- */
   function deviceId() {
-    var k = "pedipos.device.v1";
+    var k = "produpos.device.v1";
     try {
       var v = localStorage.getItem(k);
       if (!v) { v = "EQ-" + Math.random().toString(36).slice(2, 8).toUpperCase(); localStorage.setItem(k, v); }

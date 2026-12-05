@@ -3,7 +3,7 @@
    desincronizarse el HTML con version.json (eso causaba las recargas). */
 const fs = require("fs");
 const path = require("path");
-const dir = "/app/conversations/69ff4798777455158dc74b38/pedipos";
+const dir = "/app/conversations/69ff4798777455158dc74b38/produpos";
 const nueva = process.argv[2];
 if (!nueva) { console.error("Falta el numero de version"); process.exit(1); }
 const anterior = JSON.parse(fs.readFileSync(path.join(dir, "version.json"), "utf8")).v;
@@ -17,7 +17,7 @@ escribir("index.html", html);
 
 /* sw.js: nombre de cache, lista de assets y version */
 let sw = leer("sw.js").split("?v=" + anterior).join("?v=" + nueva);
-sw = sw.replace(/pedipos-v[\d.]+/, "pedipos-v" + nueva);
+sw = sw.replace(/produpos-v[\d.]+/, "produpos-v" + nueva);
 sw = sw.replace(/const ASSETS = \[[\s\S]*?\];/, (m) => m.split("?v=" + anterior).join("?v=" + nueva));
 escribir("sw.js", sw);
 

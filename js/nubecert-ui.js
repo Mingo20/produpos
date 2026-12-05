@@ -1,4 +1,4 @@
-/* PediPOS · Pantallas del certificado en la nube (v2.14.0)
+/* ProduPOS · Pantallas del certificado en la nube (v2.14.0)
    Reemplaza el prompt() del navegador por ventanas propias que funcionan en cualquier movil.
      pedirResguardo(p12b64, clave)  -> consentimiento + frase, y sube el certificado cifrado
      bloqueNube(contenedor)         -> tarjeta "Certificado en la nube" dentro de Nube y perfil
@@ -20,8 +20,8 @@
   }
 
   function textoConsentimiento() {
-    return "Autorizo a PediPOS a guardar una copia de mi certificado digital, cifrada en este equipo con mi frase. " +
-      "PediPOS no conoce mi frase y no puede abrir el certificado: si la olvido, no se puede recuperar. " +
+    return "Autorizo a ProduPOS a guardar una copia de mi certificado digital, cifrada en este equipo con mi frase. " +
+      "ProduPOS no conoce mi frase y no puede abrir el certificado: si la olvido, no se puede recuperar. " +
       "Puedo pedir que se borre en cualquier momento.";
   }
 

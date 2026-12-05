@@ -1,4 +1,4 @@
-/* PediPOS · Onboarding visual de primer uso.
+/* ProduPOS · Onboarding visual de primer uso.
    Tres pasos con el formato de las capturas: logo, progreso, tarjeta y botones.
    Se muestra una sola vez; despues se puede reabrir desde Ajustes. */
 (function () {
@@ -156,7 +156,7 @@
       document.body.appendChild(nodo);
     }
     nodo.innerHTML = `
-      <div class="ob-logo"><img src="img/logo-96.png" alt="PediPOS"></div>
+      <div class="ob-logo"><img src="img/logo-96.png" alt="ProduPOS"></div>
       <h1>Configura tu negocio</h1>
       <p class="ob-sub">Solo toma un minuto. Después podrás editar todo desde Ajustes.</p>
       ${barra()}

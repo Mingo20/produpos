@@ -1,4 +1,4 @@
-/* PediPOS: venta por voz. Dictado -> texto -> DeepSeek (via Puter) cruza con el catalogo -> lineas del pedido.
+/* ProduPOS: venta por voz. Dictado -> texto -> DeepSeek (via Puter) cruza con el catalogo -> lineas del pedido.
    El costo de la IA corre en la cuenta Puter de cada usuario. */
 (function () {
   "use strict";
@@ -183,7 +183,7 @@
   }
 
   /* ---------- Cache de intenciones: frase ya resuelta = cero costo ---------- */
-  const CKEY = "pedipos.intent.v1";
+  const CKEY = "produpos.intent.v1";
   const cacheGet = (k) => { try { return (JSON.parse(localStorage.getItem(CKEY) || "{}"))[k]; } catch (_) { return null; } };
   const cacheSet = (k, v) => {
     try {

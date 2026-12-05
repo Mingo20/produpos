@@ -1,7 +1,7 @@
 /**
- * PediPOS · Servicio de identidad, negocios, cajeros y autorizaciones.
+ * ProduPOS · Servicio de identidad, negocios, cajeros y autorizaciones.
  *
- * Principio: esta infraestructura COMPLEMENTA a PediPOS. Nunca es requisito para
+ * Principio: esta infraestructura COMPLEMENTA a ProduPOS. Nunca es requisito para
  * vender. Cada dispositivo autorizado guarda su permiso local con fecha de
  * expiracion y sigue operando sin conexion mientras ese permiso siga vigente.
  *
@@ -99,7 +99,7 @@ async function sesionDe(req, env) {
    comprobar que no fue alterado, incluso sin conexion. */
 async function firmarPermiso(env, datos) {
   const payload = b64(new TextEncoder().encode(JSON.stringify(datos)));
-  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.PERMISO_SECRETO || "pedipos-local"), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.PERMISO_SECRETO || "produpos-local"), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   const firma = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(payload));
   return payload + "." + b64(firma);
 }
@@ -457,7 +457,7 @@ export default {
     if (metodo === "OPTIONS") return json({ ok: true });
 
     try {
-      if (ruta === "/" || ruta === "/salud") return json({ ok: true, servicio: "pedipos-identidad", version: 1, build: "2", hora: iso(ahora()) });
+      if (ruta === "/" || ruta === "/salud") return json({ ok: true, servicio: "produpos-identidad", version: 1, build: "2", hora: iso(ahora()) });
 
       if (ruta === "/auth/registro" && metodo === "POST") return await registro(req, env);
       if (ruta === "/auth/login" && metodo === "POST") return await login(req, env);

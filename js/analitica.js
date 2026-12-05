@@ -1,4 +1,4 @@
-/* PediPOS · Analitica: panel compacto con periodo, KPIs dinamicos y graficos SVG
+/* ProduPOS · Analitica: panel compacto con periodo, KPIs dinamicos y graficos SVG
  * Horizontal en PC (rejilla de dos columnas), vertical en el telefono.
  */
 (function (global) {

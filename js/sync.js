@@ -1,9 +1,9 @@
-/* PediPOS: sincronizacion con la base central. Cola persistente en IndexedDB, reintento y fusion segura. */
+/* ProduPOS: sincronizacion con la base central. Cola persistente en IndexedDB, reintento y fusion segura. */
 (function () {
   "use strict";
   const EP = "https://nuevo-agente-49974e4b.base44.app/functions/pedposSync";
   const KEY = "pp_Xk7-Qm2RvLd9aNwT4hYsBc8ZpE3uJfG";
-  const DB_NAME = "pedipos-queue", STORE = "q";
+  const DB_NAME = "produpos-queue", STORE = "q";
   const S = () => window.PPStore;
 
   /* suelta la conexion de la cola: no se dejan ventanas de IndexedDB abiertas */

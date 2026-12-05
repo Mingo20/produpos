@@ -1,4 +1,4 @@
-/* PediPOS · Certificación inteligente ante la DGII
+/* ProduPOS · Certificación inteligente ante la DGII
    Revisa todo lo que la DGII va a mirar ANTES de que el comerciante pida la
    certificación, prueba de verdad contra certecf y arma el paquete de evidencias.
    Lo que solo puede hacer el contribuyente (solicitar la certificación en la
@@ -137,7 +137,7 @@
       secuencia: { desde: c.ncf, hasta: c.ncfHasta || "", vence: c.vencimientoSecuencia || "" },
       revisiones: revisar().map(function (x) { return { revision: x.nombre, ok: x.ok, detalle: x.detalle }; }),
       prueba: st.ultimo || null,
-      nota: "Paquete de evidencias de PediPOS para la solicitud de certificación como emisor electrónico."
+      nota: "Paquete de evidencias de ProduPOS para la solicitud de certificación como emisor electrónico."
     };
     return paq;
   }
@@ -147,7 +147,7 @@
     var txt = JSON.stringify(paq, null, 2);
     var a = document.createElement("a");
     a.href = "data:application/json;charset=utf-8," + encodeURIComponent(txt);
-    a.download = "pedipos-certificacion-" + String(cfg().rnc || "emisor") + ".json";
+    a.download = "produpos-certificacion-" + String(cfg().rnc || "emisor") + ".json";
     document.body.appendChild(a); a.click(); a.remove();
     if (UI().toast) UI().toast("Evidencias descargadas");
   }
@@ -169,7 +169,7 @@
         '<div class="ct-port-load" id="ctLoad">Cargando el portal...</div>' +
         '<div class="ct-port-fb" id="ctFb" hidden>' +
           '<b>La DGII bloquea su portal dentro de otras apps</b>' +
-          '<p>Es una medida de seguridad de ellos, no un fallo tuyo. Ábrelo en una ventana segura, haz el trámite y vuelve: PediPOS retoma el paso solo.</p>' +
+          '<p>Es una medida de seguridad de ellos, no un fallo tuyo. Ábrelo en una ventana segura, haz el trámite y vuelve: ProduPOS retoma el paso solo.</p>' +
         '</div>' +
       '</div>' +
       '<div class="ct-port-acc">' +
@@ -246,7 +246,7 @@
           '<button class="ct-btn" id="ctPortalBtn">Abrir portal de la DGII</button>' +
           '<button class="ct-btn ghost" id="ctBajar">Descargar evidencias</button>' +
         "</div>" +
-        '<p class="ct-min">El portal se abre dentro de PediPOS. Si la DGII lo bloquea, se abre en ventana segura y vuelves al mismo paso.</p>' +
+        '<p class="ct-min">El portal se abre dentro de ProduPOS. Si la DGII lo bloquea, se abre en ventana segura y vuelves al mismo paso.</p>' +
         '<label class="ct-check"><input type="checkbox" id="ctPortal" ' + (st.pasos && st.pasos.portal ? "checked" : "") + "><span>Ya solicité la certificación en la DGII</span></label>" +
       "</section>" +
 

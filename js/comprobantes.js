@@ -1,4 +1,4 @@
-/* PediPOS · Comprobantes en IndexedDB
+/* ProduPOS · Comprobantes en IndexedDB
  * Los XML firmados no caben en localStorage (5-10 MB): a 1.000 facturas diarias
  * se llenaba en dos o tres dias y la app dejaba de guardar. Aqui viven en
  * IndexedDB, con espejo en memoria para que el resto del codigo siga igual.
@@ -6,7 +6,7 @@
  */
 (function (global) {
   "use strict";
-  var DB_NAME = "pedipos_comprobantes", DB_VER = 1, STORE = "comprobantes";
+  var DB_NAME = "produpos_comprobantes", DB_VER = 1, STORE = "comprobantes";
   var mem = [], listo = false, promesa = null;
 
   function crearAlmacen(d) {
@@ -141,7 +141,7 @@
   function exportarJSON() {
     var cfg = (global.PPFiscal && global.PPFiscal.cfg) ? global.PPFiscal.cfg() : {};
     var payload = {
-      tipo: "pedipos.comprobantes", version: 1, exportado: new Date().toISOString(),
+      tipo: "produpos.comprobantes", version: 1, exportado: new Date().toISOString(),
       emisor: {
         rnc: cfg.rnc || "", razonSocial: cfg.razonSocial || "", nombreComercial: cfg.nombreComercial || "",
         ambiente: cfg.ambiente || "", emisorId: cfg.emisorId || "", secuencia: cfg.ncf || "",
@@ -151,7 +151,7 @@
       comprobantes: mem
     };
     var d = new Date().toISOString().slice(0, 10);
-    descargar("comprobantes-" + (cfg.rnc || "pedipos") + "-" + d + ".json", JSON.stringify(payload, null, 1));
+    descargar("comprobantes-" + (cfg.rnc || "produpos") + "-" + d + ".json", JSON.stringify(payload, null, 1));
     return mem.length;
   }
 

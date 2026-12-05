@@ -1,4 +1,4 @@
-/* PediPOS · Rechazos de la DGII
+/* ProduPOS · Rechazos de la DGII
    Convierte un rechazo tecnico en una explicacion en español y una accion concreta.
    El texto lo redacta DeepSeek (Puter) usando el catalogo como contexto, con cache
    local para no gastar dos veces en el mismo error. Si Puter no esta, el catalogo

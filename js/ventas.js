@@ -1,11 +1,11 @@
-/* PediPOS · Ventas en IndexedDB
+/* ProduPOS · Ventas en IndexedDB
  * Las ventas salian del almacen viejo (localStorage, 5-10 MB) y cuando se llenaba
  * el guardado borraba historial para hacer espacio. Aqui viven completas, en el
  * almacen grande del navegador, con espejo en memoria para que la app siga igual.
  */
 (function (global) {
   "use strict";
-  var DB_NAME = "pedipos_ventas", DB_VER = 1, STORE = "ventas";
+  var DB_NAME = "produpos_ventas", DB_VER = 1, STORE = "ventas";
   var mem = [], listo = false, promesa = null, timer = null, sucio = false;
 
   function crearAlmacen(d) {

@@ -1,11 +1,11 @@
-# PediPOS · Servicio de identidad
+# ProduPOS · Servicio de identidad
 
-Complementa a PediPOS. **No** es requisito para vender: cada dispositivo autorizado
+Complementa a ProduPOS. **No** es requisito para vender: cada dispositivo autorizado
 guarda un permiso firmado con fecha de vencimiento y sigue operando sin conexion.
 
-- URL: https://pedipos-identidad.domingoguerra688.workers.dev
-- Plataforma: Cloudflare Workers + D1 (`pedipos-identidad`)
-- Codigo: `worker/pedipos-identidad.mjs` · Esquema: `worker/esquema.sql`
+- URL: https://produpos-identidad.domingoguerra688.workers.dev
+- Plataforma: Cloudflare Workers + D1 (`produpos-identidad`)
+- Codigo: `worker/produpos-identidad.mjs` · Esquema: `worker/esquema.sql`
 - Pruebas: `worker/pruebas.py` (22 casos contra el servicio real)
 
 ## Modelo

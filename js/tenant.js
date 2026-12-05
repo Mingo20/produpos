@@ -1,13 +1,13 @@
-/* PediPOS · Comercios (multi-tenant local)
+/* ProduPOS · Comercios (multi-tenant local)
    Cada comerciante tiene su propio espacio: su clave de almacenamiento, sus ventas,
    su caja y su configuracion. Nada se mezcla con otro comercio del mismo equipo.
    Limite honesto: el aislamiento es por dispositivo/navegador; la separacion en
    servidor exige backend con tenant_id y reglas por fila. */
 (function (global) {
   "use strict";
-  var LISTA = "pedipos.comercios.v1";
-  var ACTIVO = "pedipos.comercio.activo";
-  var SESION = "pedipos.comercio.sesion";
+  var LISTA = "produpos.comercios.v1";
+  var ACTIVO = "produpos.comercio.activo";
+  var SESION = "produpos.comercio.sesion";
 
   function leer(k, def) { try { return JSON.parse(localStorage.getItem(k)) || def; } catch (e) { return def; } }
   function escribir(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
@@ -19,7 +19,7 @@
 
   /* hash sencillo del PIN: nunca se guarda el PIN en claro */
   function hash(txt) {
-    var h = 5381, s = String(txt) + "|pedipos";
+    var h = 5381, s = String(txt) + "|produpos";
     for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
     return h.toString(36);
   }

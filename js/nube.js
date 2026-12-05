@@ -1,4 +1,4 @@
-/* PediPOS · Nube y consumo
+/* ProduPOS · Nube y consumo
    1) El comerciante elige donde se guardan las facturas electronicas: Puter Drive o Google Drive.
    2) Pantalla de consumo: IA, almacenamiento, creditos gratuitos, modelos usados y plan actual. */
 (function (global) {
@@ -7,7 +7,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  /* Modelos que PediPOS usa de verdad. Solo estos se muestran. */
+  /* Modelos que ProduPOS usa de verdad. Solo estos se muestran. */
   var MODELOS = [
     { id: "deepseek-chat", etiqueta: "DeepSeek Chat", uso: "Interpreta los pedidos dictados y explica rechazos" },
     { id: "whisper", etiqueta: "Whisper", uso: "Transcribe la voz del comerciante a texto" }
@@ -73,7 +73,7 @@
       if (!P || !P.fs) throw new Error("Puter no esta disponible");
       var f = new Date();
       var anio = String(f.getFullYear()), mes = ("0" + (f.getMonth() + 1)).slice(-2);
-      var carpeta = "PediPOS/facturas/" + anio + "/" + mes;
+      var carpeta = "ProduPOS/facturas/" + anio + "/" + mes;
       try { await P.fs.mkdir(carpeta, { createMissingParents: true }); } catch (e) {}
       var ruta = carpeta + "/" + nombre;
       await P.fs.write(ruta, contenido, { createMissingParents: true, overwrite: true });
@@ -105,13 +105,13 @@
     var pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: deB64(o.iv) }, k, deB64(o.datos));
     return new TextDecoder().decode(pt);
   }
-  var RUTA_CERT = "PediPOS/certificado/certificado.p12.enc";
+  var RUTA_CERT = "ProduPOS/certificado/certificado.p12.enc";
   async function guardarCertificado(p12base64, claveP12, frase) {
     var P = global.puter;
     if (!P || !P.fs) throw new Error("Puter no esta disponible");
     if (!frase || frase.length < 8) throw new Error("La frase de proteccion debe tener al menos 8 caracteres");
     var paquete = await cifrar(JSON.stringify({ p12: p12base64, clave: claveP12 || "", guardado: new Date().toISOString() }), frase);
-    try { await P.fs.mkdir("PediPOS/certificado", { createMissingParents: true }); } catch (e) {}
+    try { await P.fs.mkdir("ProduPOS/certificado", { createMissingParents: true }); } catch (e) {}
     await P.fs.write(RUTA_CERT, paquete, { createMissingParents: true, overwrite: true });
     return { ok: true, ruta: RUTA_CERT };
   }
@@ -188,8 +188,8 @@
         }
       } catch (e) {}
     }
-    /* lo que ocupa realmente PediPOS, sumando la carpeta de facturas */
-    var propio = await tamanoCarpeta(P, "PediPOS");
+    /* lo que ocupa realmente ProduPOS, sumando la carpeta de facturas */
+    var propio = await tamanoCarpeta(P, "ProduPOS");
     if (!usado) usado = propio;
     if (!total) {
       try {
@@ -234,7 +234,7 @@
     var volver = (typeof opts.volver === "function") ? opts.volver : function () {
       if (global.PPUI && global.PPUI.volverConfig) global.PPUI.volverConfig();
     };
-    var cab = '<div class="pp-head"><div><h2>Mi consumo en Puter</h2><p>Todo lo que PediPOS usa de la infraestructura, en un solo lugar.</p></div></div>';
+    var cab = '<div class="pp-head"><div><h2>Mi consumo en Puter</h2><p>Todo lo que ProduPOS usa de la infraestructura, en un solo lugar.</p></div></div>';
     view.innerHTML = '<div class="pp-wrap">' + cab +
       '<div id="ppBody"><div class="pp-card"><p class="cnt">Leyendo tu consumo...</p></div></div></div>';
     var b = $("#ppBack", view);
@@ -267,7 +267,7 @@
   async function cuerpoDePanel() {
     var P = global.puter;
     if (!P || !P.auth) {
-      return htmlVacio("Puter no esta disponible en este navegador. La infraestructura de PediPOS necesita conexion para la voz y los avisos con IA.");
+      return htmlVacio("Puter no esta disponible en este navegador. La infraestructura de ProduPOS necesita conexion para la voz y los avisos con IA.");
     }
     var dentro = false;
     try { dentro = !!P.auth.isSignedIn(); } catch (e) { dentro = false; }
@@ -329,7 +329,7 @@
         '<p class="pp-sub"><b>' + pctAlmTxt + '%</b> &middot; ' + mb(alm ? (alm.usado || alm.propio || 0) : 0) + ' usado de ' + mb(capAlm) + '</p>' +
         barra(pctAlm, "#1E7BD6") +
         '<details class="pp-det"><summary>Detalles de uso</summary>' +
-          '<div class="pp-num"><span>Facturas y certificado (PediPOS)</span><b>' + mb(alm ? (alm.propio || 0) : 0) + '</b></div>' +
+          '<div class="pp-num"><span>Facturas y certificado (ProduPOS)</span><b>' + mb(alm ? (alm.propio || 0) : 0) + '</b></div>' +
           '<div class="pp-num"><span>Total en tu cuenta</span><b>' + mb(alm ? (alm.usado || 0) : 0) + '</b></div>' +
           '<div class="pp-num"><span>Capacidad del plan</span><b>' + mb(capAlm) + '</b></div></details></div>' +
 

@@ -1,6 +1,6 @@
 {
-  "name": "PediPOS",
-  "short_name": "PediPOS",
+  "name": "ProduPOS",
+  "short_name": "ProduPOS",
   "description": "Punto de venta con voz, ITBIS y funcionamiento sin internet",
   "start_url": "./?source=pwa",
   "scope": "./",
@@ -28,5 +28,5 @@
       "purpose": "maskable"
     }
   ],
-  "id": "/pedipos/"
+  "id": "/produpos/"
 }

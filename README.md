@@ -2,21 +2,21 @@
 
 <img src="https://raw.githubusercontent.com/Mingo20/dtech/main/assets/brand/dg-logo-512.png" width="84" alt="DGTech" />
 
-# PediPOS
+# ProduPOS
 
 **Punto de venta para colmados, mini markets y almacenes. Funciona sin internet, vende por voz y calcula el ITBIS 18 %.**
 
 ![Versión](https://img.shields.io/badge/versión-1.0.0-FF6A13?style=flat-square) ![Estado](https://img.shields.io/badge/estado-Producción-2EA44F?style=flat-square) ![Tipo](https://img.shields.io/badge/tipo-PWA_offline_%2B_backend_Base44-0B2545?style=flat-square) ![DGTech](https://img.shields.io/badge/by-DGTech-FF6A13?style=flat-square)
 
-[**Abrir la aplicación**](https://mingo20.github.io/pedipos/) · [Hub DGTech](https://mingo20.github.io/dtech/) · [Guía para agentes](AGENTS.md) · [Cambios](CHANGELOG.md)
+[**Abrir la aplicación**](https://mingo20.github.io/produpos/) · [Hub DGTech](https://mingo20.github.io/dtech/) · [Guía para agentes](AGENTS.md) · [Cambios](CHANGELOG.md)
 
-<img src="https://raw.githubusercontent.com/Mingo20/dtech/main/assets/shots/pedipos.jpg" alt="PediPOS" width="720" />
+<img src="https://raw.githubusercontent.com/Mingo20/dtech/main/assets/shots/produpos.jpg" alt="ProduPOS" width="720" />
 
 </div>
 
 ## Facturación electrónica (e-CF)
 
-PediPOS Fiscal emite comprobantes electrónicos ante la DGII desde la misma venta: XML e-CF, firma con el certificado del comerciante, envío, acuse y archivo. Pantalla *Fiscal* con configuración guiada y modo demostración. Ver `AGENTS.md` para el detalle técnico.
+ProduPOS Fiscal emite comprobantes electrónicos ante la DGII desde la misma venta: XML e-CF, firma con el certificado del comerciante, envío, acuse y archivo. Pantalla *Fiscal* con configuración guiada y modo demostración. Ver `AGENTS.md` para el detalle técnico.
 
 ## El problema
 

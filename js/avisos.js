@@ -1,4 +1,4 @@
-/* PediPOS · Avisos del negocio
+/* ProduPOS · Avisos del negocio
    Se revisan al abrir la app, al volver a ella y cada minuto mientras esta abierta.
    Usa notificaciones del sistema cuando el comerciante las autoriza y, si no,
    muestra el mismo aviso dentro de la app.

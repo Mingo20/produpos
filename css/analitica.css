@@ -1,4 +1,4 @@
-/* PediPOS · Analitica: rejilla responsive (horizontal en PC, vertical en telefono) */
+/* ProduPOS · Analitica: rejilla responsive (horizontal en PC, vertical en telefono) */
 .an-wrap{padding:12px 10px calc(28px + env(safe-area-inset-bottom));max-width:1560px;margin:0 auto;box-sizing:border-box}
 .an-head{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .an-head h2{margin:0;font-size:20px;font-weight:800;color:#0B2545;letter-spacing:-.3px}

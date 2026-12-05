@@ -1,4 +1,4 @@
-/* PediPOS · Vista inteligente multi pantalla
+/* ProduPOS · Vista inteligente multi pantalla
    Una sola aplicacion, una sola logica y tres experiencias:
      A  panoramico  : PC y tablet horizontal (navegacion lateral + contenido + panel)
      B  dos areas   : tablet vertical con espacio para lista y panel a la vez

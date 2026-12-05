@@ -1,4 +1,4 @@
-/* PediPOS: clientes y creditos, proveedores, PIN e impresion termica.
+/* ProduPOS: clientes y creditos, proveedores, PIN e impresion termica.
    Se carga despues de app.js y se engancha a las funciones de la interfaz. */
 (function () {
   "use strict";
@@ -867,7 +867,7 @@
       for (const ch of chars) {
         if (ch.properties.write || ch.properties.writeWithoutResponse) {
           PRINTER.service = svc; PRINTER.char = ch; PRINTER.name = device.name || "Impresora";
-          localStorage.setItem("pedipos.printer", PRINTER.name);
+          localStorage.setItem("produpos.printer", PRINTER.name);
           return PRINTER.name;
         }
       }

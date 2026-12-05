@@ -1,11 +1,11 @@
-/* PediPOS · Perfil y secuencia en la nube (Base44 · pedposPerfil)
+/* ProduPOS · Perfil y secuencia en la nube (Base44 · pedposPerfil)
  * - Bloques de e-NCF reservados en el servidor: dos cajas nunca repiten numero.
  * - Perfil restaurable en un equipo nuevo: RNC + usuario + PIN.
  * El PIN viaja solo como hash PBKDF2-SHA256 y el .p12 nunca se envia en claro.
  */
 (function (global) {
   "use strict";
-  var URL_DEF = "https://base44.app/api/apps/69bf571e53cddb8789552b4e/functions/pediposSecuencia";
+  var URL_DEF = "https://base44.app/api/apps/69bf571e53cddb8789552b4e/functions/produposSecuencia";
   var URL_VIEJA = "https://base44.app/api/apps/6a0113bf2d35fdb22cd92a9e/functions/pedposPerfil";
 
   function S() { return global.PPStore; }
@@ -58,7 +58,7 @@
   /* identificador estable de esta caja (para saber quien tiene cada bloque) */
   function cajaId() {
     try {
-      var k = "pedipos.caja.id", v = localStorage.getItem(k);
+      var k = "produpos.caja.id", v = localStorage.getItem(k);
       if (!v) { v = "caja-" + Math.random().toString(36).slice(2, 8); localStorage.setItem(k, v); }
       return v;
     } catch (e) { return "caja"; }

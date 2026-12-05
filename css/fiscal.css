@@ -1,4 +1,4 @@
-/* PediPOS Fiscal · estilos de la pantalla de facturacion electronica */
+/* ProduPOS Fiscal · estilos de la pantalla de facturacion electronica */
 .ecf-wrap{padding:14px 14px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;max-width:760px;margin:0 auto}
 .ecf-hero{position:relative;border-radius:20px;padding:18px 18px 14px;color:#fff;overflow:hidden;
   background:linear-gradient(135deg,#17804A 0%,#1F9D5C 60%,#25B26A 100%)}

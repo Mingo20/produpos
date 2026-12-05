@@ -1,14 +1,14 @@
-/* PediPOS: espejo local de la base. La app siempre lee de aqui; la red solo sincroniza. */
+/* ProduPOS: espejo local de la base. La app siempre lee de aqui; la red solo sincroniza. */
 (function () {
   "use strict";
   /* una clave por comercio: el espacio de cada uno queda aislado del resto */
-  const KEY = (window.PPTenant ? window.PPTenant.key("pedipos.db.v1") : "pedipos.db.v1");
+  const KEY = (window.PPTenant ? window.PPTenant.key("produpos.db.v1") : "produpos.db.v1");
   /* migracion: el espacio antiguo pasa al comercio por defecto sin perder nada */
   (function migrar() {
     try {
-      if (KEY === "pedipos.db.v1") return;
+      if (KEY === "produpos.db.v1") return;
       if (localStorage.getItem(KEY)) return;
-      const viejo = localStorage.getItem("pedipos.db.v1");
+      const viejo = localStorage.getItem("pedipos.db.v1") || localStorage.getItem("produpos.db.v1");
       if (viejo) localStorage.setItem(KEY, viejo);
     } catch (e) {}
   })();
@@ -83,7 +83,7 @@
       } catch (e) {
         if (window.PPComprobantes && window.PPComprobantes.borrarTodo && i === 0) {
           /* ultimo recurso: liberar comprobantes duplicados en el almacen viejo */
-          try { localStorage.removeItem("pedipos.ecf.v1"); } catch (_) {}
+          try { localStorage.removeItem("produpos.ecf.v1"); } catch (_) {}
         }
       }
     }

@@ -1,4 +1,4 @@
-/* PediPOS: catalogo base dominicano.
+/* ProduPOS: catalogo base dominicano.
    72 productos de los que mas se venden en los colmados de Republica Dominicana, con foto
    descargada de Wikimedia Commons (ver img/productos/CREDITOS.md).
    Se siembra una sola vez por equipo: si el producto ya existe por nombre, no se toca; si le

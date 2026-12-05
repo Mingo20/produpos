@@ -1,4 +1,4 @@
-/* PediPOS · Certificado digital restaurable (v2.14.0)
+/* ProduPOS · Certificado digital restaurable (v2.14.0)
    El .p12 se cifra EN EL EQUIPO del comerciante (AES-256-GCM, clave derivada de una frase con PBKDF2) y solo el
    paquete cifrado viaja al servidor. El servidor nunca ve la frase ni el certificado en claro.
    Flujo:
@@ -57,7 +57,7 @@
     try {
       var cred = E.cargarP12(p12b64, claveP12 || "");
       var md = cred.forge.md.sha256.create();
-      md.update("prueba-de-firma-pedipos", "utf8");
+      md.update("prueba-de-firma-produpos", "utf8");
       var firma = cred.key.sign(md);
       if (!firma || !firma.length) return { ok: false, error: "El certificado no pudo firmar" };
       var hasta = cred.cert && cred.cert.validity && cred.cert.validity.notAfter;

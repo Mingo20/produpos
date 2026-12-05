@@ -1,4 +1,4 @@
-/* PediPOS Fiscal · modulo e-CF (DGII, Republica Dominicana)
+/* ProduPOS Fiscal · modulo e-CF (DGII, Republica Dominicana)
  * Construye el XML, lo firma con el certificado del comerciante (XMLDSig enveloped,
  * RSA-SHA256) y lo envia al ambiente de certificacion o produccion de la DGII.
  *

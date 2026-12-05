@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0B8F5F">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>PediPOS</title>
+<title>ProduPOS</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="img/logo-96.png" type="image/png">
 <link rel="apple-touch-icon" href="img/logo-192.png">
@@ -16,15 +16,15 @@
 <body>
 <div id="app">
   <header class="top" id="top">
-    <img class="logo" src="img/logo-96.png" alt="PediPOS" width="40" height="40">
-    <h1 id="title">PediPOS</h1>
+    <img class="logo" src="img/logo-96.png" alt="ProduPOS" width="40" height="40">
+    <h1 id="title">ProduPOS</h1>
     <button class="ibtn" id="btnBell" aria-label="Avisos"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/></svg><i class="dot" id="bellDot" hidden></i></button>
     <button class="ibtn" id="btnMenu" aria-label="Menu"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h11M4 17h16"/></svg></button>
     <button class="avatar" id="btnAvatar" aria-label="Perfil" hidden><span id="avatarTxt">D</span></button>
   </header>
   <div class="instbar" id="instbar" hidden>
     <img class="ii" src="img/logo-96.png" alt="" width="38" height="38">
-    <div class="it"><b>Instala PediPOS</b><span id="instsub">Acceso directo y ventas sin internet</span></div>
+    <div class="it"><b>Instala ProduPOS</b><span id="instsub">Acceso directo y ventas sin internet</span></div>
     <button class="dl" id="instbtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Descargar</button>
   </div>
   <div class="netbar" id="netbar" hidden></div>
@@ -121,7 +121,7 @@ document.addEventListener("click", function (e) {
           if(document.body.classList.contains("grabando")||(a&&/INPUT|TEXTAREA/.test(a.tagName)))return;
           /* corta el bucle: si ya se recargo por version, no se vuelve a recargar */
           var vueltas=parseInt(sessionStorage.getItem("pp:recargas")||"0",10);
-          if(vueltas>=1){console.warn("PediPOS: version del servidor "+v.v+" distinta de la local "+VERSION);return;}
+          if(vueltas>=1){console.warn("ProduPOS: version del servidor "+v.v+" distinta de la local "+VERSION);return;}
           sessionStorage.setItem("pp:recargas",String(vueltas+1));
           navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update();}));}).finally(function(){location.reload();});
         }

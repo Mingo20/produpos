@@ -2938,3 +2938,33 @@ html[data-modo="B"] #bSearch{display:none}
 .id-chips{display:flex;gap:6px;flex-wrap:wrap}
 .id-chip{font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:#eef6f1;color:#187a45}
 @media(min-width:1024px){.id-card{max-width:720px}}
+
+/* ===== v138 · barrera visual entre el encabezado y las barras de busqueda =====
+   La franja de estado de red vive entre el encabezado y el contenido: se le da
+   fondo propio y se sube por encima del contenido para que ninguna tarjeta se
+   vea por ese hueco. La barra de busqueda se pega al borde del area de scroll
+   (top:0) y deja un margen real antes de la primera tarjeta. */
+#netbar{position:relative;z-index:29;background:var(--bg)}
+body.avisos-view #netbar,body.config-view #netbar{background:var(--bg)}
+
+/* inventario y pedidos: la barra pegada, opaca y con aire debajo */
+.stickbar.pegada,#view > .stickbar.pegada{
+  top:0;z-index:22;background:var(--bg);
+  padding:14px 0 12px;margin:0 0 14px;
+  box-shadow:0 10px 14px -12px #0b152026;
+}
+/* en tablet y PC la barra era estatica y se iba con el scroll: ahora se queda */
+@media (min-width:768px){
+  .stickbar.pegada,#view > .stickbar.pegada{position:sticky;top:0;background:var(--bg);padding:18px 0 12px;margin:0 0 14px}
+}
+/* notificaciones: la barra pasa arriba y se comporta igual que las otras dos */
+.av-bar{position:sticky;left:auto;right:auto;bottom:auto;top:0;z-index:22;
+  width:auto;margin:0 0 14px;padding:14px 0 12px;background:var(--bg);
+  border-top:0;border-bottom:0;box-shadow:0 10px 14px -12px #0b152026}
+body.avisos-view main#view{padding-top:14px}
+/* el area de scroll pinta su propio fondo: ningun hueco translucido bajo la barra */
+main#view{background:var(--bg)}
+/* el relleno superior pasa del area de scroll a la barra: asi el fondo de la barra
+   arranca en el borde del encabezado y tapa por completo la franja */
+main#view:has(> .stickbar.pegada),main#view:has(> .av-bar){padding-top:0}
+body.avisos-view main#view{padding-top:0}

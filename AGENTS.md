@@ -1,13 +1,13 @@
-# AGENTS.md · PediPOS
+# AGENTS.md · ProduPOS
 
 Guía para agentes de IA y para personas que necesiten modificar este proyecto. Léela completa antes de tocar el código.
 
 ## Contexto
 
 - **Organización:** DGTech (República Dominicana). Fundador: Domingo Guerra.
-- **Proyecto:** PediPOS · versión actual **1.0.0** · estado **Producción**.
-- **Repositorio:** `Mingo20/pedipos`
-- **Aplicación en vivo:** https://mingo20.github.io/pedipos/
+- **Proyecto:** ProduPOS · versión actual **1.0.0** · estado **Producción**.
+- **Repositorio:** `Mingo20/produpos`
+- **Aplicación en vivo:** https://mingo20.github.io/produpos/
 - **Hub del ecosistema:** https://mingo20.github.io/dtech/
 - **Idioma de la interfaz y de las respuestas:** español dominicano.
 

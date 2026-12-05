@@ -1,4 +1,4 @@
-/* PediPOS · landing 3.0 · interacciones con intención (respetan "reducir movimiento") */
+/* ProduPOS · landing 3.0 · interacciones con intención (respetan "reducir movimiento") */
 (function () {
   "use strict";
   var doc = document;

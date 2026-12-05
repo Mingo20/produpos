@@ -1,6 +1,6 @@
-/* PediPOS · Respaldo en el Drive del propio comerciante
+/* ProduPOS · Respaldo en el Drive del propio comerciante
  * Cada comprobante aceptado se sube al Drive del comerciante, dentro de
- * PediPOS / Comprobantes / año / mes. El dato es suyo, el espacio lo paga
+ * ProduPOS / Comprobantes / año / mes. El dato es suyo, el espacio lo paga
  * Google y el servidor de la app nunca lo toca.
  * Permiso usado: drive.file (solo los archivos que crea esta app).
  */
@@ -9,7 +9,7 @@
   var SCOPES = "https://www.googleapis.com/auth/drive.file";
   var API = "https://www.googleapis.com/drive/v3";
   var SUBIDA = "https://www.googleapis.com/upload/drive/v3/files";
-  var RAIZ = "PediPOS Comprobantes";
+  var RAIZ = "ProduPOS Comprobantes";
   var token = "", pidiendo = null, ocupado = false, ultimoError = "";
 
   function S() { return global.PPStore; }
@@ -133,7 +133,7 @@
   }
 
   function subir(nombre, contenido, tipo, padre) {
-    var b = "----pedipos" + Math.random().toString(36).slice(2);
+    var b = "----produpos" + Math.random().toString(36).slice(2);
     var meta = JSON.stringify({ name: nombre, parents: padre ? [padre] : undefined, mimeType: tipo || "application/xml" });
     var cuerpo = "--" + b + "\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n" + meta +
       "\r\n--" + b + "\r\nContent-Type: " + (tipo || "application/xml") + "\r\n\r\n" + contenido +
@@ -225,7 +225,7 @@
     var ids = delMes.map(function (r) { return r.ncf || r.id; }).sort();
     return huella(ids.join("|")).then(function (h) {
       var cuerpo = {
-        app: "PediPOS", generado: new Date().toISOString(),
+        app: "ProduPOS", generado: new Date().toISOString(),
         mes: hoy.getFullYear() + "-" + String(hoy.getMonth() + 1).padStart(2, "0"),
         total: delMes.length, ultimoEncf: ids[ids.length - 1] || "",
         respaldados: delMes.filter(function (r) { return r.respaldo && r.respaldo.estado === "ok"; }).length,

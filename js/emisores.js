@@ -1,11 +1,11 @@
-/* PediPOS · Panel de emisores
+/* ProduPOS · Panel de emisores
  * Vista del dueno: que comerciante tiene el certificado vencido, la secuencia
  * agotada o comprobantes rechazados. Funciona sin servidor: el comerciante
  * exporta su archivo y aqui se importa para revisarlo.
  */
 (function (global) {
   "use strict";
-  var KEY = "pedipos.emisores.v1";
+  var KEY = "produpos.emisores.v1";
 
   function leer() {
     try { return JSON.parse(localStorage.getItem(KEY) || "[]") || []; } catch (e) { return []; }

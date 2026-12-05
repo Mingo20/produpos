@@ -1,11 +1,11 @@
-/* PediPOS · Pagos y abonos en IndexedDB
+/* ProduPOS · Pagos y abonos en IndexedDB
  * Los pagos vivian dentro del cliente, y la sincronizacion reemplazaba el cliente
  * desde la nube cada 30 segundos: el pago se registraba y desaparecia. Aqui viven
  * aparte, con su fecha, monto y saldo, y nada de la nube los puede borrar.
  */
 (function (global) {
   "use strict";
-  var DB_NAME = "pedipos_cuentas", DB_VER = 1, STORE = "pagos";
+  var DB_NAME = "produpos_cuentas", DB_VER = 1, STORE = "pagos";
   var mem = [], listo = false, promesa = null;
 
   function crearAlmacen(d) {

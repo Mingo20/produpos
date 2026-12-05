@@ -1,6 +1,6 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PediPOS · Crear carpetas de facturas en Puter</title>
+<title>ProduPOS · Crear carpetas de facturas en Puter</title>
 <script src="https://js.puter.com/v2/"></script>
 <style>
 :root{--g:#0B8F5F;--ink:#10231A;--mut:#6B7A73;--line:#E4EAE6}
@@ -16,8 +16,8 @@ li{margin:6px 0;font-size:14px}
 .ok{color:#0B6B45;font-weight:700}.bad{color:#B4232A;font-weight:700}
 </style></head><body><div class="wrap">
 <h1>Crear las carpetas de facturas en tu Puter</h1>
-<p class="sub">Esto crea en tu propia nube la misma estructura que usa PediPOS, con facturas de ejemplo para que veas cómo lo verá un comerciante. No se guarda nada fuera de tu cuenta.</p>
-<div class="card"><div class="tree">PediPOS/
+<p class="sub">Esto crea en tu propia nube la misma estructura que usa ProduPOS, con facturas de ejemplo para que veas cómo lo verá un comerciante. No se guarda nada fuera de tu cuenta.</p>
+<div class="card"><div class="tree">ProduPOS/
   facturas/
     2026/
       11/   ← facturas de este mes
@@ -44,12 +44,12 @@ function ecf(o){
   '</Detalle><FechaEmision>'+o.fecha+'</FechaEmision></ECF>';
 }
 var EJ=[
- {carp:'PediPOS/facturas/2026/11',ncf:'E310000000001',tipo:'31',fecha:'15-11-2026',monto:1180,
+ {carp:'ProduPOS/facturas/2026/11',ncf:'E310000000001',tipo:'31',fecha:'15-11-2026',monto:1180,
   cliente:'Supermercado Central SRL',rnc:'130987654',
   lineas:[{n:'Arroz Campo',c:10,p:45},{n:'Aceite',c:2,p:180},{n:'Habichuelas Rojas',c:5,p:60}]},
- {carp:'PediPOS/facturas/2026/11',ncf:'E320000000002',tipo:'32',fecha:'18-11-2026',monto:590,
+ {carp:'ProduPOS/facturas/2026/11',ncf:'E320000000002',tipo:'32',fecha:'18-11-2026',monto:590,
   lineas:[{n:'Pollo',c:4,p:95},{n:'Huevos',c:15,p:8},{n:'Platano',c:6,p:20}]},
- {carp:'PediPOS/facturas/2026/10',ncf:'E320000000098',tipo:'32',fecha:'29-10-2026',monto:354,
+ {carp:'ProduPOS/facturas/2026/10',ncf:'E320000000098',tipo:'32',fecha:'29-10-2026',monto:354,
   lineas:[{n:'Leche Entera',c:3,p:75},{n:'Azucar',c:2,p:40},{n:'Arroz Campo',c:1,p:45}]}
 ];
 document.getElementById('go').onclick=async function(){
@@ -58,18 +58,18 @@ document.getElementById('go').onclick=async function(){
   function fila(txt,ok){var li=document.createElement('li');li.innerHTML=(ok?'<span class="ok">Listo</span> · ':'<span class="bad">Error</span> · ')+txt;lst.appendChild(li);}
   try{
     if(!window.puter||!puter.fs){fila('Puter no cargó en este navegador',false);b.disabled=false;return;}
-    var carpetas=['PediPOS/facturas/2026/11','PediPOS/facturas/2026/10','PediPOS/certificado'];
+    var carpetas=['ProduPOS/facturas/2026/11','ProduPOS/facturas/2026/10','ProduPOS/certificado'];
     for(var i=0;i<carpetas.length;i++){await puter.fs.mkdir(carpetas[i],{createMissingParents:true});fila('carpeta '+carpetas[i],true);}
     for(var j=0;j<EJ.length;j++){
       var e=EJ[j];
       await puter.fs.write(e.carp+'/'+e.ncf+'.xml',ecf(e),{createMissingParents:true});
       fila('factura '+e.ncf+'.xml ('+e.fecha+')',true);
     }
-    await puter.fs.write('PediPOS/certificado/LEEME.txt',
-      'Aqui guarda PediPOS el certificado digital cifrado (certificado.p12.enc).\n'+
+    await puter.fs.write('ProduPOS/certificado/LEEME.txt',
+      'Aqui guarda ProduPOS el certificado digital cifrado (certificado.p12.enc).\n'+
       'El archivo se cifra en el equipo del comerciante con AES-256 y una frase de proteccion.\n'+
       'Sin esa frase no se puede abrir, ni siquiera con acceso a esta cuenta.\n',{createMissingParents:true});
-    fila('nota en PediPOS/certificado',true);
+    fila('nota en ProduPOS/certificado',true);
     b.textContent='Listo. Revisa tu Drive';
     var a=document.createElement('a');a.className='btn';a.style.cssText='display:block;text-align:center;line-height:54px;text-decoration:none;margin-top:14px';
     a.href='https://puter.com/dashboard#files';a.target='_blank';a.rel='noopener';a.textContent='Abrir mi Drive';
