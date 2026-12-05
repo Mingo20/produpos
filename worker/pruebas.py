@@ -1,5 +1,5 @@
 import json,urllib.request,time,sys,uuid
-B="https://pedipos-identidad.domingoguerra688.workers.dev"
+B="https://produpos-identidad.domingoguerra688.workers.dev"
 def req(m,p,d=None,tok=None):
     import subprocess
     cmd=["curl","-s","-m","25","-X",m,B+p,"-H","content-type: application/json"]

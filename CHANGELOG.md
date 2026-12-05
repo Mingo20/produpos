@@ -1,3 +1,9 @@
+# ProduPOS
+
+> **Cambio de nombre (2026-12-05):** la plataforma se llamaba PediPOS y desde la versión
+> 3.2.0 es **ProduPOS**. Los registros de versiones anteriores se conservan tal como se
+> publicaron; los datos guardados en los equipos se migran solos al abrir la app.
+
 ## 2.22.0 (v133)
 - La foto de cada categoria ahora viaja a la nube: se guarda en el negocio y se copia en los productos de esa categoria (campo catImg); al bajar en otro equipo se recoge sola. No hizo falta cambiar el servidor.
 - La foto propia de la categoria manda sobre la del producto, tanto en la fila de categorias como en las tarjetas que no tienen imagen.
