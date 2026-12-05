@@ -77,6 +77,11 @@
       interno = true;
       ultimaPantalla = tab;
       try { ui().go(tab); } catch (e) {}
+      /* la direccion vuelve a apuntar a la pantalla en la que quedamos: recargar
+         o compartir el enlace abre exactamente esta, no el panel */
+      try { global.history.replaceState({ pp: "pantalla", tab: tab }, "", "#/" + (RUTAS[tab] || tab)); } catch (e) {}
+      /* ninguna subpantalla de ajustes puede dejar el encabezado oculto */
+      try { global.document.body.classList.remove("config-sub"); } catch (e) {}
       setTimeout(function () { interno = false; }, 60);
     }
   }
@@ -85,7 +90,7 @@
   function arrancar() {
     var inicial = leer();
     try {
-      global.history.replaceState({ pp: "pantalla", tab: inicial || "panel" }, "", global.location.href);
+      global.history.replaceState({ pp: "pantalla", tab: inicial || "panel" }, "", "#/" + (RUTAS[inicial || "panel"] || "venta"));
     } catch (e) {}
     ultimaPantalla = inicial || "panel";
     global.addEventListener("popstate", atras);

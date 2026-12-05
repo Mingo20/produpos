@@ -213,6 +213,14 @@
     });
     S.save();
     try { if (window.PPSync && window.PPSync.push) window.PPSync.push(); } catch (_) {}
+    /* P5 · negocio nuevo: el inventario baja al IndexedDB de este dispositivo */
+    try {
+      if (window.PPInvLocal && window.PPStore) {
+        window.PPInvLocal.sincronizar(window.PPStore.load().products || []).then(function (r) {
+          try { console.log("[ProduPOS] inventario local:", r.total, "productos,", r.nuevos, "nuevos"); } catch (e) {}
+        }).catch(function () {});
+      }
+    } catch (_) {}
     cerrar(true);
   }
 

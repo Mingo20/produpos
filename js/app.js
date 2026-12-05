@@ -182,6 +182,28 @@
   /* ---------- Dock ---------- */
   /* Mi infraestructura vive en el menu lateral y en la barra del PC, no en la del
      telefono: ahi quedaba un rayo suelto debajo de Clientes. */
+  /* Navegacion por grupos: en PC la barra lateral se pliega por secciones y en el
+     telefono el menu derecho usa el mismo acordeon. Cuenta vive dentro de Ajustes. */
+  const NAV_GRUPOS = [
+    { id: "principal", t: "Principal", items: [["panel", "Panel", "ticket"], ["avisos", "Notificaciones", "bell"]] },
+    { id: "gestion", t: "Gestion", items: [["clientes", "Clientes", "group"], ["proveedores", "Suplidores", "truck2"], ["historial", "Pedidos", "bagnav"]] },
+    { id: "inventario", t: "Inventario", items: [["catalogo", "Inventario", "box"], ["analitica", "Analitica", "chart"]] },
+    { id: "fiscal", t: "Fiscal", items: [["fiscal", "Fiscal", "shield"], ["rechazos", "Rechazos", "alert"], ["certificacion", "Certificacion", "check"]] },
+    { id: "sistema", t: "Sistema", items: [["config", "Configuracion", "gear"], ["infraestructura", "Mi infraestructura", "bolt"], ["soporte", "Soporte", "help"]] }
+  ];
+  const NAV_KEY = "produpos.nav.abiertos";
+  function navAbiertos() {
+    try { const v = JSON.parse(localStorage.getItem(NAV_KEY) || "null"); if (Array.isArray(v)) return v; } catch (e) {}
+    const g = NAV_GRUPOS.find((x) => x.items.some((i) => i[0] === tab));
+    return [g ? g.id : "principal"];
+  }
+  function navGuardar(lista) { try { localStorage.setItem(NAV_KEY, JSON.stringify(lista)); } catch (e) {} }
+  function navToggle(id) {
+    const a = navAbiertos(); const i = a.indexOf(id);
+    if (i >= 0) a.splice(i, 1); else a.push(id);
+    navGuardar(a); return a;
+  }
+
   const TABS = [["clientes", "Clientes", "group"], ["proveedores", "Suplidor", "truck2"], ["panel", "Talonario", "ticket"], ["historial", "Pedidos", "bagnav"], ["catalogo", "Inventario", "box"]];
   function drawDock() {
     const d = $("#dock");
@@ -193,36 +215,48 @@
     if (tab === "panel" && !pc) { d.classList.add("hide"); d.innerHTML = ""; document.body.classList.remove("has-dock"); return; }
     d.classList.remove("hide");
     document.body.classList.add("has-dock");
-    const lista = pc
-      ? [["panel", "Panel", "ticket"], ["fiscal", "Fiscal", "shield"], ["historial", "Pedidos", "bagnav"], ["catalogo", "Inventario", "box"],
-         ["analitica", "Analitica", "chart"], ["clientes", "Clientes", "group"], ["proveedores", "Proveedor", "truck2"],
-         ["infraestructura", "Mi infraestructura", "bolt"],
-         ["cuenta", "Cuenta", "group"],
-         ["config", "Ajustes", "gear"], ["soporte", "Soporte", "help"], ["avisos", "Avisos", "bell"]]
-      : TABS;
     const marca = pc ? `<div class="dock-brand"><img src="img/logo-96.png" alt=""><b>ProduPOS</b></div>` : "";
-    const contraer = "";
-    d.innerHTML = marca + lista.map(([k, lb, ic]) => {
-      const aria = k === "infraestructura" ? "Mi infraestructura" : lb;
-      return k === "panel"
-        ? `<button data-t="${k}" class="mid ${tab === k ? "on" : ""}" aria-label="${aria}"><span class="orb">${I[ic]}</span></button>`
-        : `<button data-t="${k}" class="${tab === k ? "on" : ""}" aria-label="${aria}" title="${aria}">${I[ic]}<small>${lb}</small></button>`;
-    }).join("") + contraer;
-    $$("#dock button").forEach((b) => (b.onclick = () => {
-      if (b.id === "dockFold") { document.body.classList.toggle("nav-off"); return; }
-      /* el acceso al panel va en silencio */
-      if (b.dataset.t !== "panel") tap();
-      /* el icono central abre el panel de venta con una animacion breve */
+
+    if (!pc) {
+      /* telefono y tablet: los cinco accesos de siempre */
+      d.innerHTML = marca + TABS.map(([k, lb, ic]) => {
+        const aria = k === "infraestructura" ? "Mi infraestructura" : lb;
+        return k === "panel"
+          ? `<button data-t="${k}" class="mid ${tab === k ? "on" : ""}" aria-label="${aria}"><span class="orb">${I[ic]}</span></button>`
+          : `<button data-t="${k}" class="${tab === k ? "on" : ""}" aria-label="${aria}" title="${aria}">${I[ic]}<small>${lb}</small></button>`;
+      }).join("");
+      enlazarDock();
+      return;
+    }
+
+    /* PC: secciones desplegables */
+    const abiertos = navAbiertos();
+    d.innerHTML = marca + NAV_GRUPOS.map((g) => {
+      const abierto = abiertos.indexOf(g.id) >= 0;
+      const activo = g.items.some((i) => i[0] === tab);
+      return `<div class="navg ${abierto ? "abierto" : ""} ${activo ? "activo" : ""}">
+        <button class="navg-h" data-g="${g.id}" aria-expanded="${abierto}"><span>${g.t}</span>${I.chev}</button>
+        <div class="navg-items">${g.items.map(([k, lb, ic]) =>
+          `<button data-t="${k}" class="navg-item ${tab === k ? "on" : ""}" aria-label="${lb}" title="${lb}">${I[ic]}<small>${lb}</small></button>`).join("")}</div>
+      </div>`;
+    }).join("");
+    $$("[data-g]", d).forEach((b) => (b.onclick = () => {
+      const a = navToggle(b.dataset.g);
+      const g = b.closest(".navg");
+      const abierto = a.indexOf(b.dataset.g) >= 0;
+      g.classList.toggle("abierto", abierto);
+      b.setAttribute("aria-expanded", String(abierto));
+    }));
+    enlazarDock();
+  }
+  function enlazarDock() {
+    $$("#dock button[data-t]").forEach((b) => (b.onclick = () => {
       if (b.dataset.t === "panel") {
         if (tab === "panel") return;
-        /* una sola transicion: en tablet y movil se entra directo (la vista ya anima);
-           en PC se conserva la animacion del talonario */
         var modo = (window.PPVista && window.PPVista.modo) ? window.PPVista.modo() : "C";
         if (modo === "A" && window.animarTal) {
           window.animarTal({ ms: 1000, titulo: "Panel de venta", texto: "Abriendo el talonario...", abrir: () => go("panel") });
-        } else {
-          go("panel");
-        }
+        } else { go("panel"); }
         return;
       }
       go(b.dataset.t);
@@ -300,7 +334,7 @@
     let avFiltro = "";
     $("#view").innerHTML = `
       <div class="av-bar">
-        <div class="search">${I.search}<input id="avq" placeholder="Buscar notificacion..." autocomplete="off"></div>
+        <div class="search">${I.search}<input id="avq" placeholder="Buscar notificación…" autocomplete="off"></div>
         <button class="fbtn" id="avf" aria-label="Filtrar notificaciones">${I.filtro}</button>
         <div class="filtro-pop" id="avfp" hidden>
           <button class="fopt" data-e="">Todas las notificaciones ${I.check}</button>
@@ -999,7 +1033,7 @@
       if (!b) return;
       const p = (db().products || []).find((x) => x.pid === b.dataset.p);
       if (!p) return;
-      addLine(p, 1); S.save(); tap();
+      addLine(p, 1); S.save();
       csScroll = 0;                 /* la tarjeta elegida queda a la vista, arriba */
       render();
     });
@@ -1092,7 +1126,7 @@
       if (!b) return;
       const p = (db().products || []).find((x) => x.pid === b.dataset.p);
       if (!p) return;
-      addLine(p, 1); S.save(); tap();
+      addLine(p, 1); S.save();
       const pos = pwq ? pwq.selectionStart : 0;
       render();
       const n2 = $("#pwq"); if (n2) { n2.focus(); n2.setSelectionRange(pos, pos); }
@@ -1509,7 +1543,6 @@
         if (!p) return;
         addLine(p, 1);
         invToque.set(p.pid, Date.now());
-        tap();
         el.classList.remove("hit"); void el.offsetWidth; el.classList.add("hit");
         render();
         pintar(true);   /* el producto sube solo hacia la parte superior */
@@ -2537,7 +2570,7 @@
   }
 
   /* ---------- Catalogo ---------- */
-  let catQ = "", catCat = "";
+  let catQ = "", catCat = "", catDisp = "";   /* catDisp: "", "disp" o "agotado" */
   function renderCatalogo() {
     const todos = db().products || [];
     const activos = todos.filter((p) => p.activo !== false);
@@ -2546,11 +2579,13 @@
     const cats = [...new Set(todos.map((p) => p.categoria).filter(Boolean))].sort();
     $("#view").innerHTML = `<div class="stickbar pegada">
         <div class="searchrow">
-          <div class="search">${I.search}<input id="cq" placeholder="Buscar" value="${esc(catQ)}" autocomplete="off"></div>
-          <button class="fbtn ${catCat ? "on" : ""}" id="cfil" aria-label="Filtrar por categoria">${I.filtro}</button>
+          <div class="search">${I.search}<input id="cq" placeholder="Buscar producto…" value="${esc(catQ)}" autocomplete="off"></div>
+          <button class="fbtn ${catCat || catDisp ? "on" : ""}" id="cfil" aria-label="Filtrar productos">${I.filtro}</button>
         </div>
         <div class="filtro-pop" id="cfp" hidden>
-          <button class="fopt ${catCat ? "" : "on"}" data-cat="">Todas las categorias ${I.check}</button>
+          <button class="fopt ${!catCat && !catDisp ? "on" : ""}" data-cat="">Todas las categorias ${I.check}</button>
+          <button class="fopt ${catDisp === "disp" ? "on" : ""}" data-disp="disp">Disponibles ${I.check}</button>
+          <button class="fopt ${catDisp === "agotado" ? "on" : ""}" data-disp="agotado">Agotados ${I.check}</button>
           ${cats.map((c) => `<button class="fopt ${catCat === c ? "on" : ""}" data-cat="${esc(c)}">${esc(c)} ${I.check}</button>`).join("")}
         </div>
       </div>
@@ -2564,17 +2599,20 @@
       `;
     const draw = () => {
       const t = window.PPVoice.norm(catQ);
-      const l = db().products.filter((p) => p.activo !== false && (!catCat || p.categoria === catCat) && (!t || window.PPVoice.norm(p.nombre).includes(t)));
+      const l = db().products.filter((p) => p.activo !== false && (!catCat || p.categoria === catCat)
+        && (!catDisp || (catDisp === "disp" ? Number(p.stock || 0) > 0 : Number(p.stock || 0) <= 0))
+        && (!t || window.PPVoice.norm(p.nombre).includes(t)));
       $("#cl").innerHTML = l.length ? l.map((p) => pcard(p, `title="${esc(p.categoria || "General")}"`)).join("") : '<div class="empty">Sin productos con ese filtro.</div>';
       /* el conteo siempre dice la verdad: total registrado y cuantos caen en el filtro */
       const fil = $("#catFiltro");
-      if (fil) fil.textContent = (catCat || t) ? l.length + " de " + activos.length + " productos con este filtro" : "";
+      if (fil) fil.textContent = (catCat || t || catDisp) ? l.length + " de " + activos.length + " productos con este filtro" : "";
       $$("#cl .pcard").forEach((el) => (el.onclick = () => { editProduct(db().products.find((p) => p.pid === el.dataset.p)); }));
     };
     $("#cq").oninput = (e) => { catQ = e.target.value; draw(); };
     const pop = $("#cfp");
     $("#cfil").onclick = () => alternarFiltro($("#cfil"), pop);
-    $$("[data-cat]", pop).forEach((b) => (b.onclick = () => { catCat = b.dataset.cat; renderCatalogo(); }));
+    $$("[data-cat]", pop).forEach((b) => (b.onclick = () => { catCat = b.dataset.cat; catDisp = ""; renderCatalogo(); }));
+    $$("[data-disp]", pop).forEach((b) => (b.onclick = () => { catDisp = (catDisp === b.dataset.disp ? "" : b.dataset.disp); catCat = ""; renderCatalogo(); }));
     setFab(I.plus, () => editProduct(null), "Crear producto");
     draw();
   }
@@ -2809,12 +2847,26 @@
 
   /* ---------- Menu lateral ---------- */
   function openMenu() {
-    const items = [["panel", "Panel", "ticket"], ["clientes", "Clientes", "group"], ["catalogo", "Inventario", "box"], ["proveedores", "Suplidores", "truck2"],
-      ["historial", "Pedidos", "bagnav"], ["analitica", "Analitica", "chart"], ["infraestructura", "Mi infraestructura", "bolt"], ["soporte", "Soporte", "help"], ["config", "Configuracion", "gear"]];
+    const abiertos = navAbiertos();
+    const cuerpo = NAV_GRUPOS.map((g) => {
+      const abierto = abiertos.indexOf(g.id) >= 0;
+      const activo = g.items.some((i) => i[0] === tab);
+      return `<div class="navg hoja ${abierto ? "abierto" : ""} ${activo ? "activo" : ""}">
+        <button class="navg-h" data-g="${g.id}" aria-expanded="${abierto}"><span>${g.t}</span>${I.chev}</button>
+        <div class="navg-items">${g.items.map(([k, lb, ic]) =>
+          `<button class="mnu" data-t="${k}"><span class="mi">${I[ic]}</span><span>${lb}</span>${I.chev}</button>`).join("")}</div>
+      </div>`;
+    }).join("");
     const s = sheet(`<div class="sh-h"><h2>Men&uacute;</h2><button class="sh-x flecha-lado" id="x" aria-label="Cerrar menu">${I.chev}</button></div>
-      ${items.map(([k, t, ic]) => `<button class="mnu" data-g="${k}"><span class="mi">${I[ic]}</span><span>${t}</span>${I.chev}</button>`).join("")}`, null, { lado: true });
+      <div class="nav-acordeon">${cuerpo}</div>`, null, { lado: true });
     $("#x", s).onclick = () => closeSheet();
-    $$("[data-g]", s).forEach((b) => (b.onclick = () => { closeSheet(true); go(b.dataset.g); }));
+    $$("[data-g]", s).forEach((b) => (b.onclick = () => {
+      const a = navToggle(b.dataset.g);
+      const abierto = a.indexOf(b.dataset.g) >= 0;
+      b.closest(".navg").classList.toggle("abierto", abierto);
+      b.setAttribute("aria-expanded", String(abierto));
+    }));
+    $$("[data-t]", s).forEach((b) => (b.onclick = () => { closeSheet(true); go(b.dataset.t); }));
   }
   /* ---------- Pedidos: listado con filtros ---------- */
   let pedFiltro = 9999;   /* rango: 4, 8 o todos */
@@ -2837,7 +2889,7 @@
 
     $("#view").innerHTML = `<div class="stickbar pegada">
         <div class="searchrow">
-          <div class="search">${I.search}<input id="pq2" placeholder="Buscar" value="${esc(pedQ)}" autocomplete="off"></div>
+          <div class="search">${I.search}<input id="pq2" placeholder="Buscar pedidos…" value="${esc(pedQ)}" autocomplete="off"></div>
           <button class="fbtn ${conFiltro ? "on" : ""}" id="pfil" aria-label="Filtrar pedidos">${I.filtro}</button>
         </div>
         <div class="filtro-pop" id="pfp" hidden>
@@ -3553,6 +3605,10 @@
     document.addEventListener("click", function (e) {
       var t = e.target && e.target.closest ? e.target.closest(SEL) : null;
       if (!t || t.disabled) return;
+      /* sin sonido donde el dueno lo pidio: enlaces de la barra lateral, tarjetas del
+         inventario y tarjetas del catalogo del panel. El resto conserva su toque. */
+      var mudo = e.target.closest ? e.target.closest(".navg-h, .navg-item, .navg, .mnu, #cl .pcard, #csGrid .pcard") : null;
+      if (mudo) return;
       var ahora = Date.now();
       if (ahora - ultimo < 70) return;
       ultimo = ahora;
@@ -3575,6 +3631,8 @@
   if (window.PPNube) window.PPNube.engancharContador();
   /* catalogo base dominicano: entra una sola vez por equipo, sin tocar lo que ya existe */
   try { if (window.PPCatalogoDR) window.PPCatalogoDR.auto(); } catch (_) {}
+  /* P5 · copia local del inventario para vender sin internet */
+  try { if (window.PPInvLocal) window.PPInvLocal.auto(); } catch (_) {}
   go("panel"); netbar(); revisarAvisos(); window.PPSync.start(); initInstall();
   /* las ventas viven en IndexedDB: se cargan al arrancar y se repinta con ellas */
   if (window.PPStore && window.PPStore.hydrate) window.PPStore.hydrate().then(() => {

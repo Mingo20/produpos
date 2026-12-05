@@ -1710,7 +1710,18 @@ body.focus .subv.conbarra{height:100%;
     padding:12px 26px calc(env(safe-area-inset-bottom) + 12px)}
   .subv-foot .btn{min-width:280px;max-width:420px;margin:0 auto}
   /* notificaciones en cuatro columnas */
-  body.avisos-view main#view{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}
+  /* P3 · notificaciones: tres columnas centradas en PC y horizontales; una sola en tablet vertical y movil */
+body.avisos-view main#view{display:block}
+@media (min-width:1024px){
+  body.avisos-view main#view{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;
+    align-items:start;max-width:1080px;margin:0 auto;padding-left:26px;padding-right:26px}
+  body.avisos-view main#view > .av-bar{grid-column:1/-1}
+  body.avisos-view main#view > #avLista{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+}
+@media (min-width:768px) and (max-width:1023px){
+  body.avisos-view main#view{display:block;max-width:560px;margin:0 auto}
+}
+@media (max-width:767px){ body.avisos-view main#view{display:block} }
   body.avisos-view .aviso{width:100%}
 }
 @media (min-width:768px) and (max-width:1023px){
@@ -2520,7 +2531,7 @@ body.grabando .act .mic{opacity:.35}
 .act .act-plus .pin{position:absolute;top:1px;right:1px;width:10px;height:10px;border-radius:50%;
   background:var(--amber);border:2px solid #fff;transition:opacity .16s ease,transform .16s ease}
 .act .act-plus .pin.off{opacity:0;transform:scale(.4)}
-.act.hay .act-plus{background:#14181C;box-shadow:0 0 0 3px #ffffff66,0 6px 16px #0b141c40}
+.act.hay .act-plus{background:var(--g);box-shadow:0 0 0 3px #ffffff66,0 6px 16px #0b141c40}
 .act.hay button.n,.act.hay button.c{text-align:center}
 .act button.n,.act button.c{padding-left:0;padding-right:0;text-align:center}
 
@@ -2968,3 +2979,34 @@ main#view{background:var(--bg)}
    arranca en el borde del encabezado y tapa por completo la franja */
 main#view:has(> .stickbar.pegada),main#view:has(> .av-bar){padding-top:0}
 body.avisos-view main#view{padding-top:0}
+
+/* ===== navegacion por grupos (barra lateral PC y menu del telefono) ===== */
+.navg{border-radius:14px;margin:2px 6px 4px}
+.navg-h{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;
+  padding:9px 10px;border:0;background:none;color:var(--mut);font:inherit;font-size:11px;font-weight:800;
+  letter-spacing:.09em;text-transform:uppercase;border-radius:12px;cursor:pointer}
+.navg-h svg{width:14px;height:14px;transition:transform .22s ease;opacity:.75}
+.navg.abierto .navg-h svg{transform:rotate(180deg)}
+.navg.activo .navg-h{color:var(--ink)}
+.navg-items{display:grid;gap:2px;max-height:0;overflow:hidden;transition:max-height .26s ease,opacity .2s ease;opacity:0}
+.navg.abierto .navg-items{max-height:420px;opacity:1}
+.navg .navg-items button{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;
+  color:var(--mut);font:inherit;font-size:10.5px;font-weight:700;padding:8px 4px;border-radius:12px;cursor:pointer;width:100%}
+.navg .navg-items button svg{width:21px;height:21px}
+.navg .navg-items button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px #0b141c14,0 6px 14px #0b141c0f}
+/* dentro de la hoja del telefono el item es una fila, no una columna */
+.navg.hoja{margin:0 0 2px}
+.navg.hoja .navg-h{padding:12px 4px;font-size:11.5px}
+.navg.hoja .navg-items{display:block}
+.navg.hoja .navg-items .mnu{display:flex;flex-direction:row;align-items:center;gap:12px;width:100%;
+  padding:12px 6px;font-size:15px;font-weight:600;color:var(--ink);border-radius:12px}
+.navg.hoja .navg-items .mnu .mi{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#f2f5f7}
+.navg.hoja .navg-items .mnu .mi svg{width:19px;height:19px}
+.navg.hoja .navg-items .mnu span:nth-child(2){flex:1;text-align:left}
+.nav-acordeon{max-height:66vh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px}
+/* items de los grupos de navegacion */
+.navg .navg-item{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;
+  color:var(--mut);font:inherit;font-size:10.5px;font-weight:700;padding:6px 2px;border-radius:11px;cursor:pointer}
+.navg .navg-item svg{width:22px;height:22px}
+.navg .navg-item.on{color:var(--g);background:var(--g-soft)}
+.navg .navg-item:active{transform:scale(.96)}
